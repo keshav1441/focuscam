@@ -18,6 +18,7 @@
 --bg:light-dark(#ffffff,#000000);--card:light-dark(#f6f6f8,#0d0d10);--sunk:light-dark(#ececf0,#18181c);
 --ink:light-dark(#08080a,#ffffff);--mute:light-dark(#5b5b66,#9c9ca8);--line:light-dark(#dedee4,#26262c);
 --blue:#2f6bff;--bluetx:light-dark(#1f55e0,#7ba2ff);--red:#ff3b30;--amber:#ffb020}
+:root[data-accent=violet]{--blue:#7c5cff}:root[data-accent=green]{--blue:#10b46a}:root[data-accent=cyan]{--blue:#06a6c9}:root[data-accent=rose]{--blue:#f43f7f}:root[data-accent=orange]{--blue:#f2661b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -358,7 +359,7 @@ footer .wrap{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:space-bet
 
 <script>
 {
-try{const t=localStorage.getItem('focuscam-theme2');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}
+try{const t=localStorage.getItem('focuscam-theme2');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;const c=localStorage.getItem('focuscam-accent');if(c)document.documentElement.dataset.accent=c}catch(e){}
 const $=id=>document.getElementById(id);
 
 /* the right download for this device: Mac, Windows, or the browser version for everything else */
