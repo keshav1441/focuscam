@@ -1,6 +1,6 @@
 {
   "name": "focuscam",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A webcam study buddy that sounds a siren when you lose focus.",
   "main": "main.js",
   "license": "MIT",
