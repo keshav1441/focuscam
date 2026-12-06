@@ -8,9 +8,9 @@
 <style>
 /* VOICE: a control desk for one job: keeping you on task.
    IDEA: a camera monitor. The feed is the centre, the status strip above it changes colour, the numbers sit beside it.
-   PICTURE: the live camera in a viewfinder frame with a focus ring next to it.
+   PICTURE: one huge status word on a stage that changes colour; the camera picture is never shown.
    COLOUR + TYPE: near-black panels, white ink, one blue #2f6bff; amber and red only for drift and alarm. Inter Tight.
-   LAYOUT: settings sidebar on the left; status strip, camera and ring, then today's sessions on the right. */
+   LAYOUT: settings sidebar on the left; status stage and focus ring, then today's sessions. */
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f3f6,#08080a);--pane:light-dark(#ffffff,#111114);--raise:light-dark(#eeeef2,#1a1a1f);
 --ink:light-dark(#0a0a0c,#f5f5f7);--mute:light-dark(#62626e,#8e8e9a);--line:light-dark(#e1e1e8,#25252c);
@@ -88,38 +88,33 @@ main>*{width:100%}
 .sw{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;background:var(--c);transition:transform .15s}
 .sw:hover{transform:scale(1.15)}
 .sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--pane),0 0 0 4px var(--c)}
-#panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:22px 26px;border-radius:18px;background:var(--pane);border:1px solid var(--line);transition:background .3s,color .3s,border-color .3s}
-@media(max-width:620px){#panel{grid-template-columns:minmax(0,1fr)}}
+@keyframes pulse{to{filter:brightness(1.22)}}
+.mid{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,22vw,320px);gap:16px}
+@media(max-width:760px){.mid{grid-template-columns:minmax(0,1fr)}}
+#panel{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:18px;min-height:clamp(340px,calc(100vh - 290px),760px);padding:clamp(22px,3vw,40px);border-radius:22px;background:var(--pane);border:1px solid var(--line);transition:background .35s,color .35s,border-color .35s}
 body[data-s=focused] #panel{background:var(--blue);border-color:transparent;color:#fff}
 body[data-s=drifting] #panel,body[data-s=warn] #panel{background:var(--amber);border-color:transparent;color:#0a0a0c}
 body[data-s=alarm] #panel{background:var(--red);border-color:transparent;color:#fff;animation:pulse .5s infinite alternate}
-@keyframes pulse{to{filter:brightness(1.22)}}
-#word{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0}
-#sub{margin:4px 0 0;font-size:16px;color:var(--mute);min-height:1.5em}
+.pt{display:flex;gap:8px;align-items:center;min-height:30px}
+#tag,#camMsg{font-size:13px;font-weight:600;padding:5px 14px;border-radius:99px;background:var(--raise);color:var(--mute)}
+body:not([data-s=idle]) #tag{background:rgb(0 0 0/.22);color:inherit}
+#tag:empty,#camMsg[hidden]{display:none}
+.pc{margin-block:auto}
+#word{font-size:clamp(46px,8.4vw,128px);font-weight:800;letter-spacing:-.045em;line-height:.98;margin:0;text-wrap:balance}
+#sub{margin:14px 0 0;font-size:clamp(17px,1.6vw,22px);color:var(--mute);min-height:1.5em}
 body:not([data-s=idle]) #sub{color:inherit;opacity:.95}
-.act{display:flex;align-items:center;gap:18px}
-#clock{font-size:clamp(30px,3.6vw,44px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
-#go{background:var(--blue);color:#fff;box-shadow:0 8px 24px -10px var(--blue);font-size:17px;min-height:52px;padding:0 26px;border-radius:12px;white-space:nowrap}
-#go:hover{opacity:.86}
-body:not([data-s=idle]) #go{background:#fff;color:#0a0a0c;box-shadow:none}
-body[data-s=drifting] #go,body[data-s=warn] #go{background:#0a0a0c;color:#fff}
-#bar{grid-column:1/-1;height:6px;border-radius:99px;background:var(--raise);overflow:hidden;margin-top:8px}
+.pv{margin:10px 0 0;font-size:14px;color:var(--mute);max-width:52ch}
+body:not([data-s=idle]) .pv{display:none}
+#bar{height:8px;border-radius:99px;background:var(--raise);overflow:hidden}
 body:not([data-s=idle]) #bar{background:rgb(0 0 0/.2)}
 #bar i{display:block;height:100%;width:0;background:currentColor;border-radius:99px;transition:width .15s linear}
-.mid{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,22vw,320px);gap:16px}
-@media(max-width:760px){.mid{grid-template-columns:minmax(0,1fr)}#cam{height:auto;aspect-ratio:4/3}}
-#cam{position:relative;border-radius:18px;overflow:hidden;background:#000;height:clamp(240px,calc(100vh - 400px),720px);border:1px solid var(--line);outline:3px solid transparent;transition:outline-color .3s}
-body:not([data-s=idle]) #cam{outline-color:var(--st)}
-#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-#cam p{position:absolute;inset:0;margin:0;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;color:#9a9aa6;padding:20px;font-size:14px;background:radial-gradient(circle at 50% 40%,#1c1c22,#0a0a0c)}
-#cam p[hidden]{display:none}
-#cam p b{color:#f5f5f7;font-size:16px}
-#cam p svg{width:38px;height:38px;fill:none;stroke:#9a9aa6;stroke-width:1.5;stroke-linejoin:round;margin-bottom:8px}
-.cnr{position:absolute;width:26px;height:26px;border:2px solid rgb(255 255 255/.55);pointer-events:none}
-.cnr.a{left:14px;top:14px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}.cnr.b{right:14px;top:14px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
-.cnr.c{left:14px;bottom:14px;border-right:0;border-top:0;border-radius:0 0 0 8px}.cnr.d{right:14px;bottom:14px;border-left:0;border-top:0;border-radius:0 0 8px 0}
-#tag{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgb(0 0 0/.7);color:#fff;font-size:13px;font-weight:600;padding:5px 14px;border-radius:99px;white-space:nowrap}
-#tag:empty{display:none}
+.act{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+#clock{font-size:clamp(34px,4.4vw,60px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
+#go{background:var(--blue);color:#fff;box-shadow:0 8px 24px -10px var(--blue);font-size:18px;min-height:56px;padding:0 30px;border-radius:14px;white-space:nowrap}
+#go:hover{opacity:.88}
+body:not([data-s=idle]) #go{background:#fff;color:#0a0a0c;box-shadow:none}
+body[data-s=drifting] #go,body[data-s=warn] #go{background:#0a0a0c;color:#fff}
+#v{position:absolute;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none}
 .rail{padding:18px;display:grid;gap:14px;align-content:center;justify-items:center}
 .ring{position:relative;width:150px;height:150px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -157,13 +152,18 @@ body:not([data-s=idle]) #cam{outline-color:var(--st)}
     </div>
     <div class="seg" role="group" aria-label="Light or dark"><button data-t="auto" aria-pressed="false">Auto</button><button data-t="light" aria-pressed="false">Light</button><button data-t="dark" aria-pressed="true">Dark</button></div>
   </div>
-  <section id="panel" aria-live="polite">
-    <div><p id="word">Ready when you are</p><p id="sub">Sit how you normally study, then press Start.</p></div>
-    <div class="act"><div id="clock">00:00</div><button id="go">Start studying</button></div>
-    <div id="bar" title="Fills up as you drift. Full means siren."><i></i></div>
-  </section>
   <div class="mid">
-    <div id="cam"><video id="v" playsinline muted></video><p id="camMsg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1.6l4-2.4v9.6l-4-2.4V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><b>Your camera turns on when you press Start</b>Analysed on this laptop only. Never recorded or uploaded.</p><i class="cnr a"></i><i class="cnr b"></i><i class="cnr c"></i><i class="cnr d"></i><span id="tag"></span></div>
+    <section id="panel" aria-live="polite">
+      <div class="pt"><span id="tag"></span><span id="camMsg">Camera off</span></div>
+      <div class="pc">
+        <p id="word">Ready when you are</p>
+        <p id="sub">Sit how you normally study, then press Start.</p>
+        <p class="pv">Your camera is only used to detect focus. Your picture is never shown, recorded or uploaded.</p>
+      </div>
+      <div id="bar" title="Fills up as you drift. Full means siren."><i></i></div>
+      <div class="act"><div id="clock">00:00</div><button id="go">Start studying</button></div>
+      <video id="v" playsinline muted aria-hidden="true"></video>
+    </section>
     <div class="pane rail">
       <h2 style="justify-self:start">This session</h2>
       <div class="ring"><svg viewBox="0 0 120 120"><circle class="t" cx="60" cy="60" r="52"/><circle id="ringv" cx="60" cy="60" r="52"/></svg><div><b id="pct">–</b><span>focused</span></div></div>
