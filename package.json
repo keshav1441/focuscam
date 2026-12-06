@@ -17,6 +17,7 @@
     "productName": "FocusCam",
     "files": [
       "app.html",
+      "index.html",
       "main.js"
     ],
     "mac": {
