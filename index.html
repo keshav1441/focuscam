@@ -48,7 +48,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offse
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i></i>FocusCam</a>
-  <a class="l" href="#how">How it works</a><a class="l" href="#privacy">Privacy</a><a class="l" href="#get">Desktop app</a><a class="l" href="https://github.com/keshav1441/focuscam">GitHub</a>
+  <a class="l" href="#how">How it works</a><a class="l" href="#privacy">Privacy</a><a class="l" href="#get">Desktop app</a><a class="l" href="#help">Help</a><a class="l" href="https://github.com/keshav1441/focuscam">GitHub</a>
   <a class="btn p sm" href="app.html">Open FocusCam</a>
 </div></nav>
 
@@ -179,6 +179,72 @@ h1{font-size:clamp(38px,5.6vw,62px);font-weight:800}
 </div></section>
 
 <style>
+.fix{background:var(--card);border-block:1px solid var(--line)}
+.fixg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+@media(max-width:760px){.fixg{grid-template-columns:minmax(0,1fr)}}
+.fixg>div{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.fixg ol{margin:12px 0 0;padding-left:22px;color:var(--mute);font-size:16px}
+.fixg li{margin-top:8px}.fixg li b{color:var(--ink);font-weight:600}
+.cmd{display:flex;gap:8px;align-items:center;margin-top:8px;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px}
+.cmd code{flex:1;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap;color:var(--ink)}
+.cmd button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer;flex:none}
+.fix .why{color:var(--mute);font-size:15px;margin-top:22px;max-width:70ch}
+</style>
+<section class="fix" id="help"><div class="wrap">
+  <h2>Installing and troubleshooting</h2>
+  <p class="lead">FocusCam is a free project and is not signed with a paid developer certificate, so your computer asks you to confirm before it opens the desktop app. Here is how to get past that, and how to fix the common problems.</p>
+  <div class="fixg">
+    <div><h3>Install on a Mac</h3>
+      <ol>
+        <li>Open the downloaded <b>FocusCam-mac.dmg</b> and drag <b>FocusCam</b> into <b>Applications</b>.</li>
+        <li>Open the <b>Terminal</b> app, paste this line and press Return:
+          <div class="cmd"><code id="xa">xattr -cr /Applications/FocusCam.app</code><button type="button" id="cp">Copy</button></div>
+          It removes the "downloaded from the internet" flag. It needs no password.</li>
+        <li>Open <b>FocusCam</b> from Applications and click <b>Allow</b> when it asks for the camera.</li>
+      </ol>
+    </div>
+    <div><h3>Install on Windows</h3>
+      <ol>
+        <li>Run the downloaded <b>FocusCam-win.exe</b>.</li>
+        <li>If you see "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Open FocusCam and allow the camera when asked.</li>
+      </ol>
+    </div>
+    <div><h3>Mac says the app is damaged or can't be opened</h3>
+      <ol>
+        <li>The app is not damaged. macOS shows this for unsigned apps.</li>
+        <li>Make sure FocusCam is in <b>Applications</b>, then run the Terminal line from the Mac install steps.</li>
+        <li>Or open <b>System Settings</b>, go to <b>Privacy &amp; Security</b>, and click <b>Open Anyway</b> next to FocusCam.</li>
+      </ol>
+    </div>
+    <div><h3>The camera doesn't turn on</h3>
+      <ol>
+        <li><b>In the browser:</b> click the icon at the left of the address bar, set <b>Camera</b> to <b>Allow</b>, and reload.</li>
+        <li><b>On a Mac:</b> open <b>System Settings</b>, <b>Privacy &amp; Security</b>, <b>Camera</b>, and turn on FocusCam (or your browser). Then quit and reopen it.</li>
+        <li><b>On Windows:</b> open <b>Settings</b>, <b>Privacy &amp; security</b>, <b>Camera</b>, and allow desktop apps to use the camera.</li>
+        <li>Close other apps that are using the camera, such as a video call.</li>
+      </ol>
+    </div>
+    <div><h3>The siren goes off when I'm focused</h3>
+      <ol>
+        <li>Press <b>Recalibrate</b> while sitting how you normally study.</li>
+        <li>Set <b>Strictness</b> to Relaxed, or raise the grace period.</li>
+        <li>Turn on <b>book mode</b> if you read from paper or look down to write.</li>
+        <li>Face a light source. A dark room or a bright window behind you makes detection worse.</li>
+      </ol>
+    </div>
+    <div><h3>It stops noticing when I switch windows</h3>
+      <ol>
+        <li>Browsers pause pages that are hidden. Keep the FocusCam window visible beside your work.</li>
+        <li>Or use the <b>desktop app</b>, which keeps watching behind other windows.</li>
+        <li>No sound? Check the volume sliders in Settings and press <b>Test alarm</b>.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="why">Still stuck? <a href="https://github.com/keshav1441/focuscam/issues">Open an issue on GitHub</a> and say which computer you use and what you see. The browser version needs no install and is the quickest way to try FocusCam.</p>
+</div></section>
+
+<style>
 .faq{max-width:760px}
 details{border-bottom:1px solid var(--line);padding:6px 0}
 summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;list-style-position:outside}
@@ -186,13 +252,13 @@ details p{color:var(--mute);padding:0 0 16px;font-size:16px}
 footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);font-size:15px}
 footer .wrap{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:space-between}
 </style>
-<section style="padding-top:0"><div class="wrap faq">
+<section><div class="wrap faq">
   <h2 style="margin-bottom:16px">Questions</h2>
   <details><summary>Is it really free?</summary><p>Yes. There is no paid plan, no account and no ads. The code is open source under the MIT license.</p></details>
   <details><summary>Does it work if I study from a book?</summary><p>Yes. Turn on book mode in the settings and looking down at your desk no longer counts as drifting.</p></details>
   <details><summary>Will it go off every time I blink or glance away?</summary><p>No. Short glances are ignored. You choose the grace period, from 2 to 15 seconds, and a warning beep always comes before the siren.</p></details>
   <details><summary>Which browsers work?</summary><p>It is built and tested on Chrome on a laptop. Other modern browsers may work but are not tested yet.</p></details>
-  <details><summary>My computer warns me when I open the desktop app. Is that normal?</summary><p>Yes. FocusCam is a free project and is not signed with a paid developer certificate. On a Mac, open System Settings, go to Privacy &amp; Security and choose Open Anyway. On Windows, choose More info, then Run anyway. If you would rather not, the browser version needs no install.</p></details>
+  <details><summary>My computer warns me when I open the desktop app. Is that normal?</summary><p>Yes. FocusCam is not signed with a paid developer certificate, so Mac and Windows ask you to confirm. The <a href="#help">installing and troubleshooting</a> section has the exact steps.</p></details>
   <details><summary>It got something wrong. What should I do?</summary><p>Detection depends on lighting, glasses and camera angle. Try the Recalibrate button and the strictness setting first. If it still misfires, please open an issue on GitHub and describe your setup.</p></details>
 </div></section>
 
@@ -207,6 +273,8 @@ const os=plat.includes('win')?'win':(plat.includes('mac')&&!touch)?'mac':'';
 const REL='https://github.com/keshav1441/focuscam/releases/latest/download/';
 if(os){for(const a of document.querySelectorAll('.dl')){a.href=REL+(os==='mac'?'FocusCam-mac.dmg':'FocusCam-win.exe');a.textContent='Download for '+(os==='mac'?'Mac':'Windows');a.hidden=false}
   const t=document.getElementById('tryb');t.className='btn s'}
+const cp=document.getElementById('cp');
+cp.addEventListener('click',()=>{navigator.clipboard.writeText(document.getElementById('xa').textContent).then(()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy',1500)}).catch(()=>{cp.textContent='Select and copy'})});
 const d=document.getElementById('demo'),w=d.querySelector('.w'),s=d.querySelector('.s'),bar=d.querySelector('.bar i'),dc=document.getElementById('dc');
 const frames=[
   ['focus','Focused','Keep going. Current streak 12:40.',0,2600],
