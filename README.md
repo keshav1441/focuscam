@@ -8,7 +8,7 @@ Everything runs in your browser. No video is recorded, stored or sent anywhere.
 
 ## Try it
 
-**Live:** https://focuscam.vercel.app
+**Live:** https://getfocuscam.vercel.app
 
 Or run it locally:
 
