@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FocusCam</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm study desk tool, quiet until you drift.
-   IDEA: a signal lamp on the desk: steady teal when focused, amber when drifting, red on alarm.
+/* VOICE: a student's own tool, quiet until you drift.
+   IDEA: a study notebook by day, a blackboard by night; the status card is a sticky note.
    PICTURE: the status card itself: one big word, the Start button, the clock.
-   COLOUR + TYPE: soft paper / deep green-black ground, teal #0b8f7c, alarm red #e5372b; Figtree.
+   COLOUR + TYPE: paper #f7f8fb, ink #17215e, highlighter #ffe45c when focused, orange when drifting, red pen on alarm; board green at night. Archivo.
    LAYOUT: everything on one screen. Status card left, camera and compact settings right. */
 :root{color-scheme:light dark;
---bg:light-dark(#f3f6f5,#0e1312);--card:light-dark(#ffffff,#171d1c);--sunk:light-dark(#e9eeec,#0a0e0d);
---ink:light-dark(#13201d,#ecf2f0);--mute:light-dark(#5a6966,#93a3a0);--line:light-dark(#dbe3e0,#27312f);
---teal:light-dark(#0b8f7c,#14a892);--red:#e5372b;--amber:#c97a00;
+--bg:light-dark(#f7f8fb,#18302b);--card:light-dark(#ffffff,#1e3a34);--sunk:light-dark(#e9edf6,#132823);
+--ink:light-dark(#17215e,#eef2e6);--mute:light-dark(#525b8c,#a9bbb0);--line:light-dark(#d5def2,#2f4f47);
+--teal:light-dark(#17215e,#ffe45c);--onpri:light-dark(#ffffff,#18302b);--tealink:light-dark(#2a3bb0,#ffe45c);--red:light-dark(#e23b30,#ff6b5e);--amber:#f08a1c;--hl:#ffe45c;--rule:light-dark(#dfe6f6,#22413a);--margin:light-dark(#f3a6b0,#6b4a47);
 --shadow:light-dark(0 1px 2px rgb(19 32 29/.06),0 0 0 transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1160px;margin:0 auto;padding:0 max(3vw,16px)}
 header{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding-block:18px 14px}
-.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0}
-.logo i{width:14px;height:14px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 25%,transparent)}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;font-stretch:125%;letter-spacing:-.01em;margin:0}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 25%,transparent)}
 body[data-s=alarm] .logo i{background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 30%,transparent)}
 header p{margin:0;color:var(--mute);font-size:14px;flex:1 1 240px}
 .seg{display:flex;background:var(--sunk);border-radius:12px;padding:3px;border:1px solid var(--line)}
@@ -30,34 +30,34 @@ header p{margin:0;color:var(--mute);font-size:14px;flex:1 1 240px}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
 main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;padding-bottom:28px;align-items:start}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
 #panel{padding:clamp(22px,3.2vw,36px);display:flex;flex-direction:column;gap:16px;transition:background .35s,color .35s,border-color .35s}
-body[data-s=focused] #panel{background:var(--teal);border-color:transparent;color:#fff}
-body[data-s=focused] #panel{background:#0b8f7c}
-body[data-s=drifting] #panel,body[data-s=warn] #panel{background:var(--amber);border-color:transparent;color:#fff}
-body[data-s=alarm] #panel{background:var(--red);border-color:transparent;color:#fff;animation:pulse .5s infinite alternate}
+body[data-s=focused] #panel{background:var(--hl);border-color:transparent;color:#17215e}
+body[data-s=drifting] #panel,body[data-s=warn] #panel{background:var(--amber);border-color:transparent;color:#17215e}
+body[data-s=alarm] #panel{background:#e23b30;border-color:transparent;color:#fff;animation:pulse .5s infinite alternate}
 @keyframes pulse{to{filter:brightness(1.22)}}
-#word{font-size:clamp(34px,5vw,58px);font-weight:800;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.02em}
+#word{font-size:clamp(32px,4.4vw,52px);font-stretch:125%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.02em}
 #sub{font-size:17px;margin:0;opacity:.92;min-height:3em}
 #bar{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
-body:not([data-s=idle]) #bar{background:rgb(0 0 0/.18)}
+body:not([data-s=idle]) #bar{background:rgb(0 0 0/.14)}
 #bar i{display:block;height:100%;width:0;background:currentColor;border-radius:99px;transition:width .15s linear}
 .act{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 #clock{font-size:clamp(34px,4.4vw,48px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stats div{background:var(--sunk);border-radius:14px;padding:12px 14px}
-body:not([data-s=idle]) .stats div{background:rgb(0 0 0/.13)}
+.stats div{background:var(--sunk);border-radius:8px;padding:12px 14px}
+body:not([data-s=idle]) .stats div{background:rgb(0 0 0/.09)}
 .stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}
 .stats span{font-size:13px;opacity:.85}
-button{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:48px;padding:0 22px;cursor:pointer}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;min-height:48px;padding:0 22px;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-#go{background:var(--teal);color:#fff;font-size:18px;min-height:54px;padding:0 28px}
+#go{background:var(--teal);color:var(--onpri);font-size:18px;min-height:54px;padding:0 28px}
 #go:hover{filter:brightness(1.08)}
-body:not([data-s=idle]) #go{background:#fff;color:#13201d}
+body:not([data-s=idle]) #go{background:#17215e;color:#fff}
+body[data-s=alarm] #go{background:#fff;color:#17215e}
 .ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:44px;padding:0 14px;font-weight:600;font-size:15px}
 .ghost:hover{background:var(--sunk)}
 aside{display:flex;flex-direction:column;gap:18px}
-#cam{position:relative;border-radius:20px;overflow:hidden;background:var(--sunk);border:1px solid var(--line);aspect-ratio:16/9}
+#cam{position:relative;border-radius:10px;overflow:hidden;background:var(--sunk);border:1px solid var(--line);aspect-ratio:16/9}
 #cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 #cam p{position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;color:var(--mute);padding:20px;font-size:14px;background:var(--sunk)}
 #cam p b{color:var(--ink);font-size:16px}
