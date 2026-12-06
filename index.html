@@ -57,15 +57,16 @@ nav a.l:hover{color:var(--ink)}
 </div></nav>
 
 <style>
-.hero{padding-top:clamp(28px,5vw,64px)}
-h1{font-size:clamp(42px,8.2vw,104px)}
+.hero{padding-top:clamp(24px,4vw,48px)}
+h1{font-size:clamp(34px,6.2vw,80px);text-wrap:wrap}
 h1 span{display:block}
+@media(min-width:760px){h1 span{white-space:nowrap}}
 .sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-top:clamp(20px,3vw,34px)}
 @media(max-width:820px){.sub{grid-template-columns:minmax(0,1fr)}}
 .sub .lead{margin:0}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
 .fine{color:var(--mute);font-size:14px;margin-top:10px}
-.stage{position:relative;margin-top:clamp(34px,5vw,60px)}
+.stage{position:relative;margin-top:clamp(44px,5vw,64px)}
 #demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1.5px solid var(--ink);border-radius:26px;overflow:hidden;background:var(--bg);transition:box-shadow .3s}
 #demo[data-s=alarm]{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 55%,transparent);animation:shake .28s linear infinite}
 @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
@@ -106,7 +107,7 @@ h1 span{display:block}
 @media(max-width:900px){.n1,.n2{display:none}}
 </style>
 <header class="wrap hero" id="top">
-  <h1><span>You sat down to study.</span><span>Now you're on your phone.</span></h1>
+  <h1><span>You sat down to study.</span><span>Now you’re on your phone.</span></h1>
   <div class="sub">
     <p class="lead">FocusCam watches through your laptop camera while you work. Soft music plays while your eyes are on the screen. Drift, and a siren pulls you back.</p>
     <div>
