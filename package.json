@@ -1,0 +1,50 @@
+{
+  "name": "focuscam",
+  "version": "0.1.0",
+  "description": "A webcam study buddy that sounds a siren when you lose focus.",
+  "main": "main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.focuscam.app",
+    "productName": "FocusCam",
+    "files": [
+      "app.html",
+      "main.js"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "NSCameraUsageDescription": "FocusCam uses the camera to notice when you look away from the screen. Video is analysed on this computer and never recorded or uploaded."
+      },
+      "artifactName": "FocusCam-mac.${ext}"
+    },
+    "win": {
+      "target": "nsis",
+      "artifactName": "FocusCam-win.${ext}"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/keshav1441/focuscam.git"
+  },
+  "author": "Keshav"
+}

@@ -1,0 +1,28 @@
+# Builds the Mac and Windows installers and attaches them to a GitHub release.
+# Runs when you push a version tag, for example:  git tag v0.1.0 && git push origin v0.1.0
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx electron-builder --publish never
+      - uses: softprops/action-gh-release@v2
+        with:
+          fail_on_unmatched_files: false
+          files: |
+            dist/FocusCam-mac.dmg
+            dist/FocusCam-win.exe

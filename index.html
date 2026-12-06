@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusCam: a study buddy with a siren</title>
+<meta name="description" content="FocusCam watches through your webcam while you study and sounds a siren when you look away or pick up your phone. Free, open source, and nothing leaves your laptop.">
+<meta property="og:title" content="FocusCam: a study buddy with a siren">
+<meta property="og:description" content="Soft music while you study. A siren when you drift. Free, open source, runs on your laptop.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly and direct, a student explaining a tool they built for themselves.
+   IDEA: the desk signal lamp from the app: teal when focused, amber when drifting, red on alarm.
+   PICTURE: a live demo of the app's status card cycling through its three states.
+   COLOUR + TYPE: soft paper / deep green-black, teal #0b8f7c, alarm red #e5372b; Figtree.
+   LAYOUT: hero with demo card, story, three steps, what it catches, privacy band, get it, FAQ. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6f5,#0e1312);--card:light-dark(#ffffff,#171d1c);--sunk:light-dark(#e9eeec,#0a0e0d);
+--ink:light-dark(#13201d,#ecf2f0);--mute:light-dark(#526260,#9aaaa7);--line:light-dark(#dbe3e0,#27312f);
+--teal:#0b8f7c;--tealink:light-dark(#087565,#3fd0b9);--red:#e5372b;--amber:#c97a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(4vw,18px)}
+a{color:var(--tealink)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.lead{color:var(--mute);font-size:18px;max-width:60ch;margin-top:12px}
+section{padding-block:clamp(44px,7vw,84px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo i{width:13px;height:13px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 25%,transparent)}
+nav a.l{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
+nav a.l:hover{color:var(--ink)}
+@media(max-width:640px){nav a.l{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:13px;font-weight:700;text-decoration:none;font-size:17px;border:1px solid transparent}
+.btn.p{background:var(--teal);color:#fff}.btn.p:hover{filter:brightness(1.08)}
+.btn.s{background:var(--card);color:var(--ink);border-color:var(--line)}.btn.s:hover{background:var(--sunk)}
+.btn.sm{min-height:42px;padding:0 16px;font-size:15px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>FocusCam</a>
+  <a class="l" href="#how">How it works</a><a class="l" href="#privacy">Privacy</a><a class="l" href="#get">Desktop app</a><a class="l" href="https://github.com/keshav1441/focuscam">GitHub</a>
+  <a class="btn p sm" href="app.html">Open FocusCam</a>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,6vw,72px)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(38px,5.6vw,62px);font-weight:800}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.facts{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:18px;color:var(--mute);font-size:15px;padding:0;list-style:none}
+.facts li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:8px;vertical-align:middle}
+#demo{border-radius:24px;padding:clamp(22px,3vw,34px);color:#fff;background:var(--teal);display:grid;gap:14px;transition:background .4s;box-shadow:0 24px 60px -28px rgb(0 0 0/.45)}
+#demo[data-s=drift]{background:var(--amber)}#demo[data-s=alarm]{background:var(--red)}
+#demo .w{font-size:clamp(32px,4.4vw,50px);font-weight:800;line-height:1.05;letter-spacing:-.02em;min-height:1.1em}
+#demo .s{font-size:16px;opacity:.93;min-height:3.1em}
+#demo .bar{height:8px;border-radius:99px;background:rgb(0 0 0/.2);overflow:hidden}
+#demo .bar i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .9s linear}
+#demo .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#demo .st div{background:rgb(0 0 0/.14);border-radius:14px;padding:10px 12px}
+#demo .st b{display:block;font-size:21px;font-variant-numeric:tabular-nums}
+#demo .st span{font-size:13px;opacity:.88}
+.cap{font-size:13px;color:var(--mute);margin-top:10px;text-align:center}
+</style>
+<header class="wrap hero" id="top">
+  <div>
+    <h1>The study buddy that sounds a siren when you drift.</h1>
+    <p class="lead">FocusCam watches through your laptop camera while you study. Soft music plays while your eyes are on the screen. Look away or pick up your phone, and a siren pulls you back.</p>
+    <div class="cta"><a class="btn p dl" href="https://github.com/keshav1441/focuscam/releases/latest" hidden>Download</a><a class="btn p" id="tryb" href="app.html">Try it in your browser</a><a class="btn s" href="https://github.com/keshav1441/focuscam">View on GitHub</a></div>
+    <ul class="facts"><li>Free and open source</li><li>No sign-up</li><li>Video never leaves your laptop</li></ul>
+  </div>
+  <div>
+    <div id="demo" data-s="focus" aria-label="Demo of the FocusCam status card">
+      <div class="w">Focused</div>
+      <div class="s">Keep going. Current streak 12:40.</div>
+      <div class="bar"><i></i></div>
+      <div class="st"><div><b>86%</b><span>focused</span></div><div><b id="dc">3</b><span>times drifted</span></div><div><b>12:40</b><span>longest streak</span></div></div>
+    </div>
+    <p class="cap">Demo with sample numbers. This is the card you see while studying.</p>
+  </div>
+</header>
+
+<style>
+.story{background:var(--card);border-block:1px solid var(--line)}
+.story .wrap{max-width:760px}
+.story p+p{margin-top:16px}
+.story p{font-size:19px}
+.story .who{color:var(--mute);font-size:16px;margin-top:22px}
+</style>
+<section class="story"><div class="wrap">
+  <h2>Why I built it</h2>
+  <p style="margin-top:20px">Every time I sat down to study, my focus was gone within minutes. I'd look away, pick up my phone, and realise half an hour later that I hadn't read a page.</p>
+  <p>Timers didn't help, because a timer doesn't know whether I'm actually working. I wanted something that would notice the moment I drifted and make it impossible to ignore.</p>
+  <p>So I built FocusCam. It keeps calm music playing while I'm on task, and it gets loud when I'm not. It runs on my own laptop, so I'm not sending video of my face to anyone.</p>
+  <p class="who">Keshav, the developer</p>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px;padding:0;list-style:none;counter-reset:n}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;counter-increment:n}
+.steps li::before{content:counter(n);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;margin-bottom:14px}
+.steps p{color:var(--mute);margin-top:8px;font-size:16px}
+</style>
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>Press Start</h3><p>Open FocusCam, allow the camera, and look at your screen for two seconds so it learns how you normally sit.</p></li>
+    <li><h3>Study with soft music</h3><p>A calm tune loops quietly for as long as your eyes stay on your work. A quick glance away is fine.</p></li>
+    <li><h3>Drift, and it tells you</h3><p>After a few seconds off task you get a warning beep. Three seconds later the siren starts, and it stops the moment you look back.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.catch{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:30px}
+.catch div{border-left:4px solid var(--red);background:var(--card);border-radius:0 14px 14px 0;padding:16px 18px}
+.catch p{color:var(--mute);font-size:15px;margin-top:6px}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 28px;margin-top:34px;padding:0;list-style:none}
+.more li{padding-left:22px;position:relative;color:var(--mute);font-size:16px}
+.more li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.more b{color:var(--ink);font-weight:600}
+</style>
+<section style="padding-top:0"><div class="wrap">
+  <h2>What sets off the siren</h2>
+  <div class="catch">
+    <div><h3>Looking away</h3><p>Your head or eyes turn off the screen for too long.</p></div>
+    <div><h3>Your phone</h3><p>A phone shows up in front of the camera.</p></div>
+    <div><h3>Closed eyes</h3><p>Your eyes stay shut, because you're dozing off.</p></div>
+    <div><h3>Leaving your seat</h3><p>Your face is no longer in view.</p></div>
+    <div><h3>Looking down</h3><p>Head down at your lap. Book mode allows it if you read from paper.</p></div>
+  </div>
+  <ul class="more">
+    <li><b>You set the rules.</b> Choose how many seconds of grace you get, how strict it is, and how loud the alarm is.</li>
+    <li><b>A session summary.</b> Time studied, focus percentage, how often you drifted and your longest streak.</li>
+    <li><b>Light and dark themes.</b> It follows your system or you pick one.</li>
+    <li><b>Siren or beeps.</b> Pick the alarm that actually gets your attention.</li>
+  </ul>
+</div></section>
+
+<style>
+.priv{background:#0b3d36;color:#eaf5f2}
+.priv .lead{color:#b9d6d0}
+.priv ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:30px 0 0;padding:0;list-style:none}
+.priv li{background:rgb(255 255 255/.07);border-radius:16px;padding:18px 20px}
+.priv li p{color:#b9d6d0;font-size:15px;margin-top:6px}
+</style>
+<section class="priv" id="privacy"><div class="wrap">
+  <h2>Your camera feed stays on your laptop</h2>
+  <p class="lead">A tool that watches your face has to earn trust. FocusCam is built so there is nothing to take on faith.</p>
+  <ul>
+    <li><h3>Analysed on your device</h3><p>The face and phone detection models run inside your browser. Frames are looked at and thrown away.</p></li>
+    <li><h3>Nothing recorded or uploaded</h3><p>There is no server and no account. The only downloads are the app and its detection models.</p></li>
+    <li><h3>Open source</h3><p>The whole app is one readable file. Check exactly what it does, or change it.</p></li>
+  </ul>
+</div></section>
+
+<style>
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+@media(max-width:760px){.get{grid-template-columns:minmax(0,1fr)}}
+.get>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.get p{color:var(--mute);font-size:16px}
+.get .btn{margin-top:auto}
+</style>
+<section id="get"><div class="wrap">
+  <h2>Two ways to use it</h2>
+  <div class="get">
+    <div><h3>In your browser</h3><p>Nothing to install. Open it in Chrome, allow the camera and start. Keep the window visible while you study, because browsers pause pages that are hidden.</p><a class="btn p" href="app.html">Open FocusCam</a></div>
+    <div><h3>Desktop app</h3><p>Keeps watching while you work in other windows. Available for Mac and Windows.</p><p id="other" style="font-size:14px"><a href="https://github.com/keshav1441/focuscam/releases/latest/download/FocusCam-mac.dmg">Mac (.dmg)</a> · <a href="https://github.com/keshav1441/focuscam/releases/latest/download/FocusCam-win.exe">Windows (.exe)</a> · <a href="https://github.com/keshav1441/focuscam/releases">All versions</a></p><a class="btn s dl" href="https://github.com/keshav1441/focuscam/releases/latest">Download the desktop app</a></div>
+  </div>
+</div></section>
+
+<style>
+.faq{max-width:760px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;list-style-position:outside}
+details p{color:var(--mute);padding:0 0 16px;font-size:16px}
+footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<section style="padding-top:0"><div class="wrap faq">
+  <h2 style="margin-bottom:16px">Questions</h2>
+  <details><summary>Is it really free?</summary><p>Yes. There is no paid plan, no account and no ads. The code is open source under the MIT license.</p></details>
+  <details><summary>Does it work if I study from a book?</summary><p>Yes. Turn on book mode in the settings and looking down at your desk no longer counts as drifting.</p></details>
+  <details><summary>Will it go off every time I blink or glance away?</summary><p>No. Short glances are ignored. You choose the grace period, from 2 to 15 seconds, and a warning beep always comes before the siren.</p></details>
+  <details><summary>Which browsers work?</summary><p>It is built and tested on Chrome on a laptop. Other modern browsers may work but are not tested yet.</p></details>
+  <details><summary>My computer warns me when I open the desktop app. Is that normal?</summary><p>Yes. FocusCam is a free project and is not signed with a paid developer certificate. On a Mac, open System Settings, go to Privacy &amp; Security and choose Open Anyway. On Windows, choose More info, then Run anyway. If you would rather not, the browser version needs no install.</p></details>
+  <details><summary>It got something wrong. What should I do?</summary><p>Detection depends on lighting, glasses and camera angle. Try the Recalibrate button and the strictness setting first. If it still misfires, please open an issue on GitHub and describe your setup.</p></details>
+</div></section>
+
+<footer><div class="wrap"><span>FocusCam. Free and open source, MIT license.</span><span><a href="app.html">Open the app</a> · <a href="https://github.com/keshav1441/focuscam">GitHub</a></span></div></footer>
+
+<script>
+{
+try{const t=localStorage.getItem('focuscam-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+/* show the right download for this device: Mac, Windows, or the browser version for everything else */
+const plat=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'').toLowerCase(),touch=navigator.maxTouchPoints>1;
+const os=plat.includes('win')?'win':(plat.includes('mac')&&!touch)?'mac':'';
+const REL='https://github.com/keshav1441/focuscam/releases/latest/download/';
+if(os){for(const a of document.querySelectorAll('.dl')){a.href=REL+(os==='mac'?'FocusCam-mac.dmg':'FocusCam-win.exe');a.textContent='Download for '+(os==='mac'?'Mac':'Windows');a.hidden=false}
+  const t=document.getElementById('tryb');t.className='btn s'}
+const d=document.getElementById('demo'),w=d.querySelector('.w'),s=d.querySelector('.s'),bar=d.querySelector('.bar i'),dc=document.getElementById('dc');
+const frames=[
+  ['focus','Focused','Keep going. Current streak 12:40.',0,2600],
+  ['drift','Drifting…','Head turned away. Beep in 2 s.',45,1500],
+  ['drift','Eyes back!','Head turned away. Siren in 3 s.',80,1500],
+  ['alarm','Back to work!','Look at the screen to stop the siren.',100,2200]
+];
+let i=0,n=3;
+const step=()=>{const f=frames[i];d.dataset.s=f[0];w.textContent=f[1];s.textContent=f[2];bar.style.width=f[3]+'%';
+  if(i===3){n=n>=9?3:n+1;dc.textContent=n}
+  i=(i+1)%frames.length;setTimeout(step,f[4])};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(step,2600);
+}
+</script>
+</body>
+</html>
