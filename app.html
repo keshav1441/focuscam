@@ -6,121 +6,163 @@
 <title>FocusCam</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a calm study tool, quiet until you drift.
-   IDEA: the status card is the signal: blue when focused, amber when drifting, red on alarm.
-   PICTURE: the status card itself: one big word, the Start button, the clock.
-   COLOUR + TYPE: true black and white, one blue #2f6bff, amber and red for drift and alarm. Inter Tight.
-   LAYOUT: everything on one screen. Status card left, camera and compact settings right. */
+/* VOICE: a control desk for one job: keeping you on task.
+   IDEA: a camera monitor. The feed is the centre, the status strip above it changes colour, the numbers sit beside it.
+   PICTURE: the live camera in a viewfinder frame with a focus ring next to it.
+   COLOUR + TYPE: near-black panels, white ink, one blue #2f6bff; amber and red only for drift and alarm. Inter Tight.
+   LAYOUT: settings sidebar on the left; status strip, camera and ring, then today's sessions on the right. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#000000);--card:light-dark(#f6f6f8,#0d0d10);--sunk:light-dark(#ececf0,#18181c);
---ink:light-dark(#08080a,#ffffff);--mute:light-dark(#5b5b66,#9c9ca8);--line:light-dark(#dedee4,#26262c);
---teal:#2f6bff;--onpri:#ffffff;--tealink:light-dark(#1f55e0,#7ba2ff);--red:#ff3b30;--amber:#ffb020;--hl:#2f6bff;
---shadow:light-dark(0 1px 2px rgb(19 32 29/.06),0 0 0 transparent)}
+--bg:light-dark(#f3f3f6,#08080a);--pane:light-dark(#ffffff,#111114);--raise:light-dark(#eeeef2,#1a1a1f);
+--ink:light-dark(#0a0a0c,#f5f5f7);--mute:light-dark(#62626e,#8e8e9a);--line:light-dark(#e1e1e8,#25252c);
+--blue:#2f6bff;--red:#ff3b30;--amber:#ffb020;--st:var(--mute)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1160px;margin:0 auto;padding:0 max(3vw,16px)}
-header{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding-block:18px 14px}
-.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0}
-.logo i{width:14px;height:14px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 25%,transparent)}
-body[data-s=alarm] .logo i{background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 30%,transparent)}
-header p{margin:0;color:var(--mute);font-size:14px;flex:1 1 240px}
-.home{color:var(--mute);font-size:14px;font-weight:600;text-decoration:none;padding:10px 4px}.home:hover{color:var(--ink)}
-.seg{display:flex;background:var(--sunk);border-radius:12px;padding:3px;border:1px solid var(--line)}
-.seg button{min-height:38px;padding:0 14px;border-radius:9px;background:transparent;color:var(--mute);font-weight:600;font-size:14px}
-.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;padding-bottom:28px;align-items:start}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-#panel{padding:clamp(22px,3.2vw,36px);display:flex;flex-direction:column;gap:16px;transition:background .35s,color .35s,border-color .35s}
-body[data-s=focused] #panel{background:#2f6bff;border-color:transparent;color:#fff}
-body[data-s=drifting] #panel,body[data-s=warn] #panel{background:var(--amber);border-color:transparent;color:#0a0a0a}
-body[data-s=alarm] #panel{background:#ff3b30;border-color:transparent;color:#fff;animation:pulse .5s infinite alternate}
-@keyframes pulse{to{filter:brightness(1.22)}}
-#word{font-size:clamp(34px,5vw,60px);letter-spacing:-.035em;font-weight:800;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.02em}
-#sub{font-size:18px;margin:0;opacity:.92;min-height:3em;color:var(--mute)}
-body:not([data-s=idle]) #sub{color:inherit}
-#bar{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
-body:not([data-s=idle]) #bar{background:rgb(0 0 0/.14)}
-#bar i{display:block;height:100%;width:0;background:currentColor;border-radius:99px;transition:width .15s linear}
-.act{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-#clock{font-size:clamp(34px,4.4vw,48px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stats div{background:var(--sunk);border-radius:12px;padding:12px 14px}
-body:not([data-s=idle]) .stats div{background:rgb(0 0 0/.15)}
-.stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}
-.stats span{font-size:13px;opacity:.85}
-button{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:48px;padding:0 22px;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-#go{background:var(--ink);color:var(--bg);font-size:18px;min-height:54px;padding:0 28px}
-#go:hover{opacity:.86}
-body:not([data-s=idle]) #go{background:#fff;color:#0a0a0a}
-.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:44px;padding:0 14px;font-weight:600;font-size:15px}
-.ghost:hover{background:var(--sunk)}
-aside,.col{display:flex;flex-direction:column;gap:18px}
-#cam{position:relative;border-radius:16px;overflow:hidden;background:var(--card);border:1px dashed var(--line);aspect-ratio:16/8}
-body:not([data-s=idle]) #cam{border-style:solid}
-#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-#cam p{position:absolute;inset:0;margin:0;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;color:var(--mute);padding:20px;font-size:14px;background:var(--card)}
-#cam p svg{width:34px;height:34px;fill:none;stroke:var(--mute);stroke-width:1.6;stroke-linejoin:round;margin-bottom:6px}
-#cam p b{color:var(--ink);font-size:16px}
-#tag{position:absolute;left:12px;bottom:12px;background:rgb(0 0 0/.68);color:#fff;font-size:13px;padding:4px 12px;border-radius:99px}
-#tag:empty{display:none}
-.set{padding:22px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
-.set>*{grid-column:1/-1}.set>.half{grid-column:auto}
-@media(max-width:480px){.set>.half{grid-column:1/-1}}
-.set h2{margin:0;font-size:20px;letter-spacing:-.02em}
-label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-label>b{color:var(--ink);font-weight:600;display:flex;justify-content:space-between;gap:8px}
-label>b span{color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
-input[type=range]{width:100%;accent-color:var(--teal);height:28px;margin:0}
-select{font:inherit;font-size:16px;min-height:44px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;width:100%}
-.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;padding-top:12px;border-top:1px solid var(--line)}
-.chk input{width:20px;height:20px;accent-color:var(--teal);flex:none}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.note{font-size:13px;color:var(--mute);margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+body[data-s=focused]{--st:var(--blue)}body[data-s=drifting],body[data-s=warn]{--st:var(--amber)}body[data-s=alarm]{--st:var(--red)}body[data-s=calibrating]{--st:var(--ink)}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pane{background:var(--pane);border:1px solid var(--line);border-radius:18px}
+h2{margin:0;font-size:13px;font-weight:600;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body data-s="idle">
-<div class="wrap">
-<header>
-  <h1 class="logo"><a href="index.html" style="display:contents;color:inherit;text-decoration:none"><i></i>FocusCam</a></h1>
-  <p>Soft music while you study. A siren when you drift. Nothing leaves this laptop.</p>
-  <a class="home" href="index.html">About FocusCam</a>
-  <div class="seg" role="group" aria-label="Theme">
-    <button data-t="" aria-pressed="true">Auto</button><button data-t="light" aria-pressed="false">Light</button><button data-t="dark" aria-pressed="false">Dark</button>
+<div class="app">
+<style>
+.side{background:var(--pane);border-right:1px solid var(--line);padding:20px 18px;display:flex;flex-direction:column;gap:18px}
+@media(max-width:900px){.side{border-right:0;border-bottom:1px solid var(--line);order:2}}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0}
+.logo a{display:contents;color:inherit;text-decoration:none}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 28%,transparent)}
+body[data-s=alarm] .logo i{background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 30%,transparent)}
+.grp{display:grid;gap:14px;padding-top:16px;border-top:1px solid var(--line)}
+label{display:grid;gap:3px;font-size:14px;color:var(--mute)}
+label>b{color:var(--ink);font-weight:600;display:flex;justify-content:space-between;gap:8px}
+label>b span{color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--blue);height:26px;margin:0}
+select{font:inherit;font-size:16px;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--raise);color:var(--ink);padding:0 10px;width:100%}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:14px}
+.chk input{width:18px;height:18px;accent-color:var(--blue);flex:none;margin-top:2px}
+.ghost{background:var(--raise);color:var(--ink);font-weight:600;font-size:14px;flex:1}
+.ghost:hover{background:var(--line)}
+.row{display:flex;gap:8px}
+.foot{margin-top:auto;display:grid;gap:12px}
+.seg{display:flex;background:var(--raise);border-radius:10px;padding:3px}
+.seg button{flex:1;min-height:34px;padding:0;border-radius:8px;background:transparent;color:var(--mute);font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--pane);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.18)}
+.foot a{color:var(--mute);font-size:14px;text-decoration:none}.foot a:hover{color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin:0}
+</style>
+<aside class="side">
+  <h1 class="logo"><a href="index.html"><i></i>FocusCam</a></h1>
+  <div class="grp" style="border-top:0;padding-top:0">
+    <h2>Alarm</h2>
+    <label><b>Warn me after looking away for <span id="graceV"></span></b><input id="grace" type="range" min="2" max="15" step="1"></label>
+    <label><b>Alarm sound</b><select id="kind"><option value="siren">Siren</option><option value="beeps">Loud alarm beeps</option></select></label>
+    <label><b>Alarm volume <span id="avV"></span></b><input id="av" type="range" min="10" max="100" step="5"></label>
+    <label><b>Music volume <span id="mvV"></span></b><input id="mv" type="range" min="0" max="100" step="5"></label>
+    <div class="row"><button class="ghost" id="test">Test alarm</button></div>
   </div>
-</header>
+  <div class="grp">
+    <h2>Detection</h2>
+    <label><b>Strictness</b><select id="sens"><option value="0.75">Strict</option><option value="1">Normal</option><option value="1.4">Relaxed</option></select></label>
+    <label class="chk"><input id="phone" type="checkbox">Catch me when my phone is in view</label>
+    <label class="chk"><input id="book" type="checkbox">I'm reading a book or notes on the desk (allow looking down)</label>
+    <div class="row"><button class="ghost" id="recal">Recalibrate</button></div>
+  </div>
+  <div class="foot">
+    <p class="note">A beep comes first, then the siren 3 seconds later. Keep this window visible while you study.</p>
+    <div class="seg" role="group" aria-label="Theme"><button data-t="auto" aria-pressed="false">Auto</button><button data-t="light" aria-pressed="false">Light</button><button data-t="dark" aria-pressed="true">Dark</button></div>
+    <a href="index.html">About FocusCam</a>
+  </div>
+</aside>
+
+<style>
+main{padding:20px clamp(16px,2.4vw,30px) 30px;display:grid;gap:16px;align-content:start;max-width:1180px;width:100%}
+#panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:22px 26px;border-radius:18px;background:var(--pane);border:1px solid var(--line);transition:background .3s,color .3s,border-color .3s}
+@media(max-width:620px){#panel{grid-template-columns:minmax(0,1fr)}}
+body[data-s=focused] #panel{background:var(--blue);border-color:transparent;color:#fff}
+body[data-s=drifting] #panel,body[data-s=warn] #panel{background:var(--amber);border-color:transparent;color:#0a0a0c}
+body[data-s=alarm] #panel{background:var(--red);border-color:transparent;color:#fff;animation:pulse .5s infinite alternate}
+@keyframes pulse{to{filter:brightness(1.22)}}
+#word{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0}
+#sub{margin:4px 0 0;font-size:16px;color:var(--mute);min-height:1.5em}
+body:not([data-s=idle]) #sub{color:inherit;opacity:.95}
+.act{display:flex;align-items:center;gap:18px}
+#clock{font-size:clamp(30px,3.6vw,44px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
+#go{background:var(--ink);color:var(--bg);font-size:17px;min-height:52px;padding:0 26px;border-radius:12px;white-space:nowrap}
+#go:hover{opacity:.86}
+body:not([data-s=idle]) #go{background:#fff;color:#0a0a0c}
+body[data-s=drifting] #go,body[data-s=warn] #go{background:#0a0a0c;color:#fff}
+#bar{grid-column:1/-1;height:6px;border-radius:99px;background:var(--raise);overflow:hidden;margin-top:8px}
+body:not([data-s=idle]) #bar{background:rgb(0 0 0/.2)}
+#bar i{display:block;height:100%;width:0;background:currentColor;border-radius:99px;transition:width .15s linear}
+.mid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px}
+@media(max-width:760px){.mid{grid-template-columns:minmax(0,1fr)}}
+#cam{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/10;border:1px solid var(--line);outline:3px solid transparent;transition:outline-color .3s}
+body:not([data-s=idle]) #cam{outline-color:var(--st)}
+#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#cam p{position:absolute;inset:0;margin:0;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;color:#9a9aa6;padding:20px;font-size:14px;background:radial-gradient(circle at 50% 40%,#1c1c22,#0a0a0c)}
+#cam p b{color:#f5f5f7;font-size:16px}
+#cam p svg{width:38px;height:38px;fill:none;stroke:#9a9aa6;stroke-width:1.5;stroke-linejoin:round;margin-bottom:8px}
+.cnr{position:absolute;width:26px;height:26px;border:2px solid rgb(255 255 255/.55);pointer-events:none}
+.cnr.a{left:14px;top:14px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}.cnr.b{right:14px;top:14px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+.cnr.c{left:14px;bottom:14px;border-right:0;border-top:0;border-radius:0 0 0 8px}.cnr.d{right:14px;bottom:14px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+#tag{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgb(0 0 0/.7);color:#fff;font-size:13px;font-weight:600;padding:5px 14px;border-radius:99px;white-space:nowrap}
+#tag:empty{display:none}
+.rail{padding:18px;display:grid;gap:14px;align-content:start;justify-items:center}
+.ring{position:relative;width:150px;height:150px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .t{stroke:var(--raise)}
+#ringv{stroke:var(--st);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset .4s,stroke .3s}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.ring span{font-size:13px;color:var(--mute)}
+.kv{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv div{background:var(--raise);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.2}
+.kv span{font-size:13px;color:var(--mute)}
+.today{padding:18px 20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 28px;align-items:end}
+@media(max-width:760px){.today{grid-template-columns:minmax(0,1fr)}}
+.today h2{grid-column:1/-1}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiles div{background:var(--raise);border-radius:12px;padding:12px 14px}
+.tiles b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tiles span{font-size:13px;color:var(--mute)}
+.hist{display:flex;align-items:flex-end;gap:8px;height:74px}
+.hist i{flex:1;max-width:38px;border-radius:6px 6px 2px 2px;background:var(--blue);min-height:4px;position:relative}
+.hist i::after{content:attr(data-p);position:absolute;left:50%;top:-18px;transform:translateX(-50%);font:600 11px "Inter Tight",sans-serif;color:var(--mute)}
+.hist p{margin:0;color:var(--mute);font-size:14px;align-self:center}
+.hl{font-size:13px;color:var(--mute);margin:6px 0 0}
+</style>
 <main>
-  <div class="col">
-  <section id="panel" class="card" aria-live="polite">
-    <p id="word">Ready when you are</p>
-    <p id="sub">Sit how you normally study, then press Start.</p>
+  <section id="panel" aria-live="polite">
+    <div><p id="word">Ready when you are</p><p id="sub">Sit how you normally study, then press Start.</p></div>
+    <div class="act"><div id="clock">00:00</div><button id="go">Start studying</button></div>
     <div id="bar" title="Fills up as you drift. Full means siren."><i></i></div>
-    <div class="act"><button id="go">Start studying</button><div id="clock">00:00</div></div>
-    <div class="stats">
-      <div><b id="pct">–</b><span>focused</span></div>
-      <div><b id="cnt">0</b><span>times drifted</span></div>
-      <div><b id="best">00:00</b><span>longest streak</span></div>
-    </div>
   </section>
-    <div id="cam"><video id="v" playsinline muted></video><p id="camMsg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1.6l4-2.4v9.6l-4-2.4V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><b>Your camera turns on when you press Start</b>Analysed on this laptop only. Never recorded or uploaded.</p><span id="tag"></span></div>
-  </div>
-  <aside>
-    <div class="set card">
-      <h2>Settings</h2>
-      <label><b>Warn me after looking away for <span id="graceV"></span></b><input id="grace" type="range" min="2" max="15" step="1"></label>
-      <label class="half"><b>Music volume <span id="mvV"></span></b><input id="mv" type="range" min="0" max="100" step="5"></label>
-      <label class="half"><b>Alarm volume <span id="avV"></span></b><input id="av" type="range" min="10" max="100" step="5"></label>
-      <label class="half"><b>Alarm sound</b><select id="kind"><option value="siren">Siren</option><option value="beeps">Loud alarm beeps</option></select></label>
-      <label class="half"><b>Strictness</b><select id="sens"><option value="0.75">Strict</option><option value="1">Normal</option><option value="1.4">Relaxed</option></select></label>
-      <label class="chk"><input id="book" type="checkbox">I'm reading a book or notes on the desk (allow looking down)</label>
-      <label class="chk"><input id="phone" type="checkbox">Catch me when my phone is in view</label>
-      <div class="row"><button class="ghost" id="test">Test alarm</button><button class="ghost" id="recal">Recalibrate</button></div>
-      <p class="note">A short beep comes first, then the siren 3 seconds later. Keep this window visible while you study.</p>
+  <div class="mid">
+    <div id="cam"><video id="v" playsinline muted></video><p id="camMsg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1.6l4-2.4v9.6l-4-2.4V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><b>Your camera turns on when you press Start</b>Analysed on this laptop only. Never recorded or uploaded.</p><i class="cnr a"></i><i class="cnr b"></i><i class="cnr c"></i><i class="cnr d"></i><span id="tag"></span></div>
+    <div class="pane rail">
+      <h2 style="justify-self:start">This session</h2>
+      <div class="ring"><svg viewBox="0 0 120 120"><circle class="t" cx="60" cy="60" r="52"/><circle id="ringv" cx="60" cy="60" r="52"/></svg><div><b id="pct">–</b><span>focused</span></div></div>
+      <div class="kv"><div><b id="cnt">0</b><span>times drifted</span></div><div><b id="best">00:00</b><span>longest streak</span></div></div>
     </div>
-  </aside>
+  </div>
+  <section class="pane today">
+    <h2>Today</h2>
+    <div class="tiles">
+      <div><b id="tN">0</b><span>sessions</span></div>
+      <div><b id="tF">00:00</b><span>focused time</span></div>
+      <div><b id="tP">–</b><span>average focus</span></div>
+      <div><b id="tB">00:00</b><span>best streak</span></div>
+    </div>
+    <div><div class="hist" id="hist"></div><p class="hl">Focus in your last sessions. Saved only in this browser.</p></div>
+  </section>
 </main>
 </div>
 <script>
@@ -238,6 +280,7 @@ function show(){
   else if(phase==='warn'){W.textContent='Eyes back!';S.textContent=reason+'. Siren in '+Math.max(1,Math.ceil((cfg.grace*1000+SIREN_AFTER-awayFor)/1000))+' s.'}
   else if(phase==='alarm'){W.textContent='Back to work!';S.textContent=reason+'. Look at the screen to stop the siren.'}
   $('clock').textContent=fmt(total);$('pct').textContent=total>2000?Math.round(focused/total*100)+'%':'–';
+  $('ringv').style.strokeDashoffset=326.7*(1-(total>2000?focused/total:0));
   $('bar').firstElementChild.style.width=(running&&phase!=='calibrating'?Math.min(100,awayFor/(cfg.grace*1000+SIREN_AFTER)*100):0)+'%';
   $('cnt').textContent=count;$('best').textContent=fmt(best);$('tag').textContent=running?(reason||'Face found'):'';
 }
@@ -290,6 +333,7 @@ function stopCam(){if(stream){for(const t of stream.getTracks())t.stop();stream=
 function stop(){
   running=false;clearInterval(loop);alarmStop();musicStop();stopCam();
   const pct=total>2000?Math.round(focused/total*100):null;
+  if(total>=10000)saveSession();
   phase='idle';document.body.dataset.s='idle';
   $('word').textContent='Session done';
   $('sub').textContent=pct===null?'That was a short one. Press Start to go again.':'You studied '+fmt(total)+', stayed focused '+pct+'% of the time and drifted '+count+(count===1?' time.':' times.');
@@ -298,13 +342,33 @@ function stop(){
 $('go').addEventListener('click',()=>running?stop():start());
 $('recal').addEventListener('click',()=>{if(running){samples=[];alarmStop();setPhase('calibrating');show()}});
 
-/* ---------- theme: Auto follows the system, Light and Dark force it ---------- */
+/* ---------- theme: dark unless you choose otherwise; Auto follows the system ---------- */
 const segs=[...document.querySelectorAll('.seg button')];
-const theme=t=>{if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;
+const theme=t=>{if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;
   for(const b of segs)b.setAttribute('aria-pressed',String(b.dataset.t===t))};
-let saved='';try{saved=localStorage.getItem('focuscam-theme')||''}catch(e){}
+let saved='dark';try{saved=localStorage.getItem('focuscam-theme2')||'dark'}catch(e){}
 theme(saved);
-for(const b of segs)b.addEventListener('click',()=>{theme(b.dataset.t);try{localStorage.setItem('focuscam-theme',b.dataset.t)}catch(e){}});
+for(const b of segs)b.addEventListener('click',()=>{theme(b.dataset.t);try{localStorage.setItem('focuscam-theme2',b.dataset.t)}catch(e){}});
+
+/* ---------- today: finished sessions, kept only in this browser ---------- */
+const dayKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function sessions(){try{const a=JSON.parse(localStorage.getItem('focuscam-sessions')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function saveSession(){
+  const a=sessions();a.push({d:dayKey(new Date()),t:Math.round(total),f:Math.round(focused),c:count,b:Math.round(best)});
+  try{localStorage.setItem('focuscam-sessions',JSON.stringify(a.slice(-30)))}catch(e){}
+  renderToday();
+}
+function renderToday(){
+  const all=sessions(),td=all.filter(s=>s.d===dayKey(new Date()));
+  const T=td.reduce((n,s)=>n+(+s.t||0),0),F=td.reduce((n,s)=>n+(+s.f||0),0);
+  $('tN').textContent=td.length;$('tF').textContent=fmt(F);$('tP').textContent=T?Math.round(F/T*100)+'%':'–';
+  $('tB').textContent=fmt(td.reduce((n,s)=>Math.max(n,+s.b||0),0));
+  const h=$('hist');h.textContent='';
+  const last=all.slice(-8);
+  if(!last.length){const p=document.createElement('p');p.textContent='No sessions yet. Your first one shows up here.';h.append(p);return}
+  for(const s of last){const p=s.t?Math.max(0,Math.min(100,Math.round(s.f/s.t*100))):0,b=document.createElement('i');b.style.height=Math.max(6,p*.56)+'px';b.dataset.p=p+'%';h.append(b)}
+}
+renderToday();
 }
 </script>
 </body>
