@@ -25,19 +25,21 @@ header{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding-bloc
 .logo i{width:14px;height:14px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 25%,transparent)}
 body[data-s=alarm] .logo i{background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 30%,transparent)}
 header p{margin:0;color:var(--mute);font-size:14px;flex:1 1 240px}
+.home{color:var(--mute);font-size:14px;font-weight:600;text-decoration:none;padding:10px 4px}.home:hover{color:var(--ink)}
 .seg{display:flex;background:var(--sunk);border-radius:12px;padding:3px;border:1px solid var(--line)}
 .seg button{min-height:38px;padding:0 14px;border-radius:9px;background:transparent;color:var(--mute);font-weight:600;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;padding-bottom:28px;align-items:start}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;padding-bottom:28px;align-items:start}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
 #panel{padding:clamp(22px,3.2vw,36px);display:flex;flex-direction:column;gap:16px;transition:background .35s,color .35s,border-color .35s}
 body[data-s=focused] #panel{background:#2f6bff;border-color:transparent;color:#fff}
 body[data-s=drifting] #panel,body[data-s=warn] #panel{background:var(--amber);border-color:transparent;color:#0a0a0a}
 body[data-s=alarm] #panel{background:#ff3b30;border-color:transparent;color:#fff;animation:pulse .5s infinite alternate}
 @keyframes pulse{to{filter:brightness(1.22)}}
 #word{font-size:clamp(34px,5vw,60px);letter-spacing:-.035em;font-weight:800;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.02em}
-#sub{font-size:17px;margin:0;opacity:.92;min-height:3em}
+#sub{font-size:18px;margin:0;opacity:.92;min-height:3em;color:var(--mute)}
+body:not([data-s=idle]) #sub{color:inherit}
 #bar{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
 body:not([data-s=idle]) #bar{background:rgb(0 0 0/.14)}
 #bar i{display:block;height:100%;width:0;background:currentColor;border-radius:99px;transition:width .15s linear}
@@ -50,28 +52,30 @@ body:not([data-s=idle]) .stats div{background:rgb(0 0 0/.15)}
 .stats span{font-size:13px;opacity:.85}
 button{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:48px;padding:0 22px;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-#go{background:var(--teal);color:var(--onpri);font-size:18px;min-height:54px;padding:0 28px}
-#go:hover{filter:brightness(1.08)}
+#go{background:var(--ink);color:var(--bg);font-size:18px;min-height:54px;padding:0 28px}
+#go:hover{opacity:.86}
 body:not([data-s=idle]) #go{background:#fff;color:#0a0a0a}
 .ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:44px;padding:0 14px;font-weight:600;font-size:15px}
 .ghost:hover{background:var(--sunk)}
-aside{display:flex;flex-direction:column;gap:18px}
-#cam{position:relative;border-radius:16px;overflow:hidden;background:var(--sunk);border:1px solid var(--line);aspect-ratio:16/9}
+aside,.col{display:flex;flex-direction:column;gap:18px}
+#cam{position:relative;border-radius:16px;overflow:hidden;background:var(--card);border:1px dashed var(--line);aspect-ratio:16/8}
+body:not([data-s=idle]) #cam{border-style:solid}
 #cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-#cam p{position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;color:var(--mute);padding:20px;font-size:14px;background:var(--sunk)}
+#cam p{position:absolute;inset:0;margin:0;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;color:var(--mute);padding:20px;font-size:14px;background:var(--card)}
+#cam p svg{width:34px;height:34px;fill:none;stroke:var(--mute);stroke-width:1.6;stroke-linejoin:round;margin-bottom:6px}
 #cam p b{color:var(--ink);font-size:16px}
 #tag{position:absolute;left:12px;bottom:12px;background:rgb(0 0 0/.68);color:#fff;font-size:13px;padding:4px 12px;border-radius:99px}
 #tag:empty{display:none}
-.set{padding:18px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.set{padding:22px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
 .set>*{grid-column:1/-1}.set>.half{grid-column:auto}
 @media(max-width:480px){.set>.half{grid-column:1/-1}}
-.set h2{margin:0;font-size:17px}
+.set h2{margin:0;font-size:20px;letter-spacing:-.02em}
 label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 label>b{color:var(--ink);font-weight:600;display:flex;justify-content:space-between;gap:8px}
 label>b span{color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 input[type=range]{width:100%;accent-color:var(--teal);height:28px;margin:0}
 select{font:inherit;font-size:16px;min-height:44px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;width:100%}
-.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;padding-top:12px;border-top:1px solid var(--line)}
 .chk input{width:20px;height:20px;accent-color:var(--teal);flex:none}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .note{font-size:13px;color:var(--mute);margin:0}
@@ -83,11 +87,13 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:16px;border:1px
 <header>
   <h1 class="logo"><a href="index.html" style="display:contents;color:inherit;text-decoration:none"><i></i>FocusCam</a></h1>
   <p>Soft music while you study. A siren when you drift. Nothing leaves this laptop.</p>
+  <a class="home" href="index.html">About FocusCam</a>
   <div class="seg" role="group" aria-label="Theme">
     <button data-t="" aria-pressed="true">Auto</button><button data-t="light" aria-pressed="false">Light</button><button data-t="dark" aria-pressed="false">Dark</button>
   </div>
 </header>
 <main>
+  <div class="col">
   <section id="panel" class="card" aria-live="polite">
     <p id="word">Ready when you are</p>
     <p id="sub">Sit how you normally study, then press Start.</p>
@@ -99,8 +105,9 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:16px;border:1px
       <div><b id="best">00:00</b><span>longest streak</span></div>
     </div>
   </section>
+    <div id="cam"><video id="v" playsinline muted></video><p id="camMsg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1.6l4-2.4v9.6l-4-2.4V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><b>Your camera turns on when you press Start</b>Analysed on this laptop only. Never recorded or uploaded.</p><span id="tag"></span></div>
+  </div>
   <aside>
-    <div id="cam"><video id="v" playsinline muted></video><p id="camMsg"><b>Camera preview</b>Analysed on this laptop only. Never recorded or uploaded.</p><span id="tag"></span></div>
     <div class="set card">
       <h2>Settings</h2>
       <label><b>Warn me after looking away for <span id="graceV"></span></b><input id="grace" type="range" min="2" max="15" step="1"></label>
