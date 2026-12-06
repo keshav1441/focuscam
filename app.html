@@ -81,7 +81,7 @@ select{font:inherit;font-size:16px;min-height:42px;border-radius:10px;border:1px
 
 <style>
 main{padding:16px clamp(16px,2.4vw,30px) 30px;display:grid;gap:16px;align-content:start;width:100%;background:radial-gradient(1000px 420px at 60% -160px,color-mix(in srgb,var(--blue) 26%,transparent),transparent 70%) no-repeat}
-main>*{max-width:1180px;width:100%}
+main>*{width:100%}
 .top{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
 #date{margin:0 auto 0 0;font-size:15px;color:var(--mute);font-weight:500}
 .pick{display:flex;gap:10px;align-items:center;background:var(--pane);border:1px solid var(--line);border-radius:99px;padding:7px 12px}
@@ -106,9 +106,9 @@ body[data-s=drifting] #go,body[data-s=warn] #go{background:#0a0a0c;color:#fff}
 #bar{grid-column:1/-1;height:6px;border-radius:99px;background:var(--raise);overflow:hidden;margin-top:8px}
 body:not([data-s=idle]) #bar{background:rgb(0 0 0/.2)}
 #bar i{display:block;height:100%;width:0;background:currentColor;border-radius:99px;transition:width .15s linear}
-.mid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px}
-@media(max-width:760px){.mid{grid-template-columns:minmax(0,1fr)}}
-#cam{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/10;border:1px solid var(--line);outline:3px solid transparent;transition:outline-color .3s}
+.mid{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,22vw,320px);gap:16px}
+@media(max-width:760px){.mid{grid-template-columns:minmax(0,1fr)}#cam{height:auto;aspect-ratio:4/3}}
+#cam{position:relative;border-radius:18px;overflow:hidden;background:#000;height:clamp(240px,calc(100vh - 400px),720px);border:1px solid var(--line);outline:3px solid transparent;transition:outline-color .3s}
 body:not([data-s=idle]) #cam{outline-color:var(--st)}
 #cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 #cam p{position:absolute;inset:0;margin:0;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;color:#9a9aa6;padding:20px;font-size:14px;background:radial-gradient(circle at 50% 40%,#1c1c22,#0a0a0c)}
@@ -120,7 +120,7 @@ body:not([data-s=idle]) #cam{outline-color:var(--st)}
 .cnr.c{left:14px;bottom:14px;border-right:0;border-top:0;border-radius:0 0 0 8px}.cnr.d{right:14px;bottom:14px;border-left:0;border-top:0;border-radius:0 0 8px 0}
 #tag{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgb(0 0 0/.7);color:#fff;font-size:13px;font-weight:600;padding:5px 14px;border-radius:99px;white-space:nowrap}
 #tag:empty{display:none}
-.rail{padding:18px;display:grid;gap:14px;align-content:start;justify-items:center}
+.rail{padding:18px;display:grid;gap:14px;align-content:center;justify-items:center}
 .ring{position:relative;width:150px;height:150px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:10}
@@ -134,7 +134,7 @@ body:not([data-s=idle]) #cam{outline-color:var(--st)}
 .kv div{background:var(--raise);border-radius:12px;padding:10px 12px}
 .kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.2}
 .kv span{font-size:13px;color:var(--mute)}
-.today{padding:18px 20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 28px;align-items:end}
+.today{padding:16px 20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 28px;align-items:end}
 @media(max-width:760px){.today{grid-template-columns:minmax(0,1fr)}}
 .today h2{grid-column:1/-1}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -143,7 +143,7 @@ body:not([data-s=idle]) #cam{outline-color:var(--st)}
 .tiles div{border-left:3px solid var(--blue)}
 .tiles b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tiles span{font-size:13px;color:var(--mute)}
-.hist{display:flex;align-items:flex-end;gap:8px;height:74px}
+.hist{display:flex;align-items:flex-end;gap:8px;height:62px}
 .hist i{flex:1;max-width:38px;border-radius:6px 6px 2px 2px;background:var(--blue);min-height:4px;position:relative}
 .hist i::after{content:attr(data-p);position:absolute;left:50%;top:-18px;transform:translateX(-50%);font:600 11px "Inter Tight",sans-serif;color:var(--mute)}
 .hist p{margin:0;color:var(--mute);font-size:14px;align-self:center}
