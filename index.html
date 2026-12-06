@@ -3,197 +3,288 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FocusCam: a study buddy with a siren</title>
+<title>FocusCam: it notices when you stop studying</title>
 <meta name="description" content="FocusCam watches through your webcam while you study and sounds a siren when you look away or pick up your phone. Free, open source, and nothing leaves your laptop.">
-<meta property="og:title" content="FocusCam: a study buddy with a siren">
+<meta property="og:title" content="FocusCam: it notices when you stop studying">
 <meta property="og:description" content="Soft music while you study. A siren when you drift. Free, open source, runs on your laptop.">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: friendly and direct, a student explaining a tool they built.
-   IDEA: a calm blue study app; the status card is the signal: blue focused, amber drifting, red alarm.
-   PICTURE: a live demo of the status card cycling through its three states.
-   COLOUR + TYPE: white and royal blue #1d4ed8, navy ink #0b1b3f; deep navy at night. Archivo, wide for headings.
-   LAYOUT: hero with demo card, story, three steps, what it catches, blue band for privacy, get it, help, FAQ. */
+/* VOICE: blunt and a bit funny, a student calling out their own habit.
+   IDEA: the page itself catches you. The hero is a working model of the app you can set off.
+   PICTURE: a playable demo: a drawn face in a camera frame and the live status card beside it.
+   COLOUR + TYPE: true black and white, one blue #2f6bff, amber and red only for drift and alarm. Inter Tight, Caveat for margin notes.
+   LAYOUT: giant headline, demo across the full width, then quiet sections that reuse pieces of the real app. */
 :root{color-scheme:light dark;
---bg:light-dark(#f5f8ff,#0a1226);--card:light-dark(#ffffff,#111c38);--sunk:light-dark(#e8effd,#070d1c);
---ink:light-dark(#0b1b3f,#eaf0ff);--mute:light-dark(#51607f,#9fb0d3);--line:light-dark(#d6e0f5,#22305a);
---teal:light-dark(#1d4ed8,#3b6cf6);--onpri:#ffffff;--tealink:light-dark(#1d4ed8,#8fb0ff);--red:light-dark(#e11d2e,#ff5a5f);--amber:#f59e0b;--hl:#1d4ed8}
+--bg:light-dark(#ffffff,#000000);--card:light-dark(#f6f6f8,#0d0d10);--sunk:light-dark(#ececf0,#18181c);
+--ink:light-dark(#08080a,#ffffff);--mute:light-dark(#5b5b66,#9c9ca8);--line:light-dark(#dedee4,#26262c);
+--blue:#2f6bff;--bluetx:light-dark(#1f55e0,#7ba2ff);--red:#ff3b30;--amber:#ffb020}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1120px;margin:0 auto;padding-inline:max(4vw,18px)}
-a{color:var(--tealink)}
-h1,h2,h3{line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
-h1,h2{font-stretch:125%}
-h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
-h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
-p{margin:0}
-.lead{color:var(--mute);font-size:18px;max-width:60ch;margin-top:12px}
-section{padding-block:clamp(44px,7vw,84px)}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding-block:12px}
-.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;font-stretch:125%;color:var(--ink);text-decoration:none;margin-right:auto}
-.logo i{width:13px;height:13px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 25%,transparent)}
-nav a.l{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
-nav a.l:hover{color:var(--ink)}
-@media(max-width:640px){nav a.l{display:none}}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;font-size:17px;border:1.5px solid transparent}
-.btn.p{background:var(--teal);color:var(--onpri)}.btn.p:hover{filter:brightness(1.08)}
-.btn.s{background:var(--card);color:var(--ink);border-color:var(--line)}.btn.s:hover{background:var(--sunk)}
-.btn.sm{min-height:42px;padding:0 16px;font-size:15px}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(4vw,18px)}
+a{color:var(--bluetx)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,52px)}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.lead{color:var(--mute);font-size:19px;max-width:56ch;margin-top:16px}
+section{padding-block:clamp(52px,8vw,104px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:17px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn.p{background:var(--ink);color:var(--bg)}.btn.p:hover{opacity:.86}
+.btn.s{background:transparent;color:var(--ink);border-color:var(--line)}.btn.s:hover{background:var(--card)}
+.btn.sm{min-height:40px;padding:0 15px;font-size:15px;border-radius:10px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.hand{font-family:Caveat,cursive;font-weight:600;font-size:27px;line-height:1.05;color:var(--ink)}
+.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px)}
+nav .wrap{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;padding-block:12px}
+.logo{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo i{width:11px;height:11px;border-radius:50%;background:var(--blue)}
+nav a.l{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
+nav a.l:hover{color:var(--ink)}
+@media(max-width:700px){nav a.l{display:none}}
+</style>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i></i>FocusCam</a>
-  <a class="l" href="#how">How it works</a><a class="l" href="#privacy">Privacy</a><a class="l" href="#get">Desktop app</a><a class="l" href="#help">Help</a><a class="l" href="https://github.com/keshav1441/focuscam">GitHub</a>
+  <a class="l" href="#how">How it works</a><a class="l" href="#privacy">Privacy</a><a class="l" href="#compare">Compare</a><a class="l" href="#help">Help</a><a class="l" href="https://github.com/keshav1441/focuscam">GitHub</a>
   <a class="btn p sm" href="app.html">Open FocusCam</a>
 </div></nav>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,6vw,72px)}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
-h1{font-size:clamp(38px,5.6vw,62px);font-weight:800}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.facts{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:18px;color:var(--mute);font-size:15px;padding:0;list-style:none}
-.facts li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:8px;vertical-align:middle}
-#demo{border-radius:20px;padding:clamp(22px,3vw,34px);color:#fff;background:#1d4ed8;display:grid;gap:14px;transition:background .4s,color .4s;box-shadow:0 26px 60px -28px rgb(29 78 216/.7)}
-#demo[data-s=drift]{background:var(--amber);color:#0b1b3f}#demo[data-s=alarm]{background:#e11d2e;color:#fff}
-#demo .w{font-size:clamp(30px,4vw,46px);font-stretch:125%;font-weight:800;line-height:1.05;letter-spacing:-.02em;min-height:1.1em}
-#demo .s{font-size:16px;opacity:.93;min-height:3.1em}
-#demo .bar{height:8px;border-radius:99px;background:rgb(0 0 0/.14);overflow:hidden}
-#demo .bar i{display:block;height:100%;width:0;background:currentColor;border-radius:99px;transition:width .9s linear}
-#demo .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#demo .st div{background:rgb(0 0 0/.14);border-radius:12px;padding:10px 12px}
-#demo .st b{display:block;font-size:21px;font-variant-numeric:tabular-nums}
-#demo .st span{font-size:13px;opacity:.88}
-.cap{font-size:13px;color:var(--mute);margin-top:10px;text-align:center}
+.hero{padding-top:clamp(28px,5vw,64px)}
+h1{font-size:clamp(42px,8.2vw,104px)}
+h1 span{display:block}
+.sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-top:clamp(20px,3vw,34px)}
+@media(max-width:820px){.sub{grid-template-columns:minmax(0,1fr)}}
+.sub .lead{margin:0}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.fine{color:var(--mute);font-size:14px;margin-top:10px}
+.stage{position:relative;margin-top:clamp(34px,5vw,60px)}
+#demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1.5px solid var(--ink);border-radius:26px;overflow:hidden;background:var(--bg);transition:box-shadow .3s}
+#demo[data-s=alarm]{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 55%,transparent);animation:shake .28s linear infinite}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media(max-width:720px){#demo{grid-template-columns:minmax(0,1fr)}}
+.camv{position:relative;background:var(--card);min-height:300px;display:grid;place-items:center;border-right:1.5px solid var(--ink)}
+@media(max-width:720px){.camv{border-right:0;border-bottom:1.5px solid var(--ink);min-height:240px}}
+.camv svg{width:min(62%,230px);height:auto;overflow:visible}
+.camv .rec{position:absolute;left:16px;top:14px;display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mute)}
+.camv .rec i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+#dtag{position:absolute;left:16px;bottom:14px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px}
+#head{transition:transform .45s cubic-bezier(.3,1.3,.5,1);transform-origin:100px 120px}
+#pup{transition:transform .35s}
+#ph{transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .2s;opacity:0;transform:translateY(60px)}
+#demo[data-w=away] #head{transform:rotate(-14deg) translateX(-10px)}
+#demo[data-w=away] #pup{transform:translateX(-9px)}
+#demo[data-w=phone] #head{transform:rotate(9deg) translateY(8px)}
+#demo[data-w=phone] #pup{transform:translate(5px,7px)}
+#demo[data-w=phone] #ph{opacity:1;transform:none}
+.side{padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:14px;transition:background .3s,color .3s}
+#demo[data-s=focus] .side{background:var(--blue);color:#fff}
+#demo[data-s=drift] .side,#demo[data-s=warn] .side{background:var(--amber);color:#0a0a0a}
+#demo[data-s=alarm] .side{background:var(--red);color:#fff}
+#dw{font-size:clamp(34px,5vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1}
+#ds{font-size:16px;min-height:3em;opacity:.95}
+.dbar{height:8px;border-radius:99px;background:rgb(0 0 0/.2);overflow:hidden}
+.dbar i{display:block;height:100%;width:0;background:currentColor;border-radius:99px}
+.dst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}
+.dst div{background:rgb(0 0 0/.16);border-radius:12px;padding:9px 12px}
+.dst b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.dst span{font-size:13px;opacity:.9}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.ctl label{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px;margin-left:auto}
+.ctl input{width:18px;height:18px;accent-color:var(--blue)}
+.n1,.n2{position:absolute;display:flex;gap:6px;align-items:flex-start;pointer-events:none}
+.n1{left:-8px;bottom:-78px;transform:rotate(-3deg)}
+.n2{right:10px;top:-62px;transform:rotate(3deg);text-align:right}
+.n1 svg,.n2 svg{width:56px;height:56px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){.n1,.n2{display:none}}
 </style>
 <header class="wrap hero" id="top">
-  <div>
-    <h1>The study buddy that sounds a siren when you drift.</h1>
-    <p class="lead">FocusCam watches through your laptop camera while you study. Soft music plays while your eyes are on the screen. Look away or pick up your phone, and a siren pulls you back.</p>
-    <div class="cta"><a class="btn p dl" href="https://github.com/keshav1441/focuscam/releases/latest" hidden>Download</a><a class="btn p" id="tryb" href="app.html">Try it in your browser</a><a class="btn s" href="https://github.com/keshav1441/focuscam">View on GitHub</a></div>
-    <ul class="facts"><li>Free and open source</li><li>No sign-up</li><li>Video never leaves your laptop</li></ul>
-  </div>
-  <div>
-    <div id="demo" data-s="focus" aria-label="Demo of the FocusCam status card">
-      <div class="w">Focused</div>
-      <div class="s">Keep going. Current streak 12:40.</div>
-      <div class="bar"><i></i></div>
-      <div class="st"><div><b>86%</b><span>focused</span></div><div><b id="dc">3</b><span>times drifted</span></div><div><b>12:40</b><span>longest streak</span></div></div>
+  <h1><span>You sat down to study.</span><span>Now you're on your phone.</span></h1>
+  <div class="sub">
+    <p class="lead">FocusCam watches through your laptop camera while you work. Soft music plays while your eyes are on the screen. Drift, and a siren pulls you back.</p>
+    <div>
+      <div class="cta"><a class="btn p dl" href="https://github.com/keshav1441/focuscam/releases/latest" hidden>Download</a><a class="btn p" id="tryb" href="app.html">Try it in your browser</a></div>
+      <p class="fine">Free and open source. No sign-up. Video never leaves your laptop.</p>
     </div>
-    <p class="cap">Demo with sample numbers. This is the card you see while studying.</p>
+  </div>
+  <div class="stage">
+    <div class="n2 hand"><span>this is what<br>you see while studying</span><svg viewBox="0 0 56 56"><path d="M8 8c22 2 34 14 36 38M34 38l10 9 7-12"/></svg></div>
+    <div id="demo" data-s="focus" data-w="here">
+      <div class="camv">
+        <span class="rec"><i></i>Demo camera</span>
+        <svg viewBox="0 0 200 220" aria-hidden="true">
+          <path d="M40 220c0-34 26-52 60-52s60 18 60 52" fill="var(--sunk)" stroke="var(--ink)" stroke-width="3"/>
+          <g id="head">
+            <circle cx="100" cy="100" r="62" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M44 84c8-36 40-52 70-44 22 6 38 22 42 44-22-4-34-14-44-28-16 18-40 26-68 28z" fill="var(--ink)"/>
+            <ellipse cx="78" cy="106" rx="11" ry="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>
+            <ellipse cx="122" cy="106" rx="11" ry="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>
+            <g id="pup"><circle cx="78" cy="107" r="5" fill="var(--ink)"/><circle cx="122" cy="107" r="5" fill="var(--ink)"/></g>
+            <path d="M84 134q16 10 32 0" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g id="ph"><rect x="128" y="150" width="38" height="64" rx="7" fill="var(--ink)"/><rect x="133" y="157" width="28" height="46" rx="3" fill="var(--blue)"/></g>
+        </svg>
+        <span id="dtag">Face found</span>
+      </div>
+      <div class="side" aria-live="polite">
+        <div id="dw">Focused</div>
+        <div id="ds">Keep going. Soft music is playing.</div>
+        <div class="dbar"><i id="dbar"></i></div>
+        <div class="dst"><div><b id="dp">100%</b><span>focused</span></div><div><b id="dc">0</b><span>times drifted</span></div><div><b id="dt">00:00</b><span>session</span></div></div>
+      </div>
+    </div>
+    <div class="ctl">
+      <button class="btn s" id="bAway" type="button">Look away</button>
+      <button class="btn s" id="bPhone" type="button">Pick up your phone</button>
+      <button class="btn p" id="bBack" type="button">Look back</button>
+      <label><input type="checkbox" id="snd">Play the real siren</label>
+    </div>
+    <div class="n1 hand"><svg viewBox="0 0 56 56"><path d="M48 50C24 48 12 34 12 10M4 20l8-11 10 9"/></svg><span>go on,<br>look away</span></div>
   </div>
 </header>
 
 <style>
-.story{background:var(--card);border-block:1px solid var(--line)}
-.story .wrap{max-width:760px}
-.story p+p{margin-top:16px}
-.story p{font-size:19px}
-.story .who{color:var(--mute);font-size:16px;margin-top:22px}
-</style>
-<section class="story"><div class="wrap">
-  <h2>Why I built it</h2>
-  <p style="margin-top:20px">Every time I sat down to study, my focus was gone within minutes. I'd look away, pick up my phone, and realise half an hour later that I hadn't read a page.</p>
-  <p>Timers didn't help, because a timer doesn't know whether I'm actually working. I wanted something that would notice the moment I drifted and make it impossible to ignore.</p>
-  <p>So I built FocusCam. It keeps calm music playing while I'm on task, and it gets loud when I'm not. It runs on my own laptop, so I'm not sending video of my face to anyone.</p>
-  <p class="who">Keshav, the developer</p>
-</div></section>
-
-<style>
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px;padding:0;list-style:none;counter-reset:n}
-@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
-.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;counter-increment:n}
-.steps li::before{content:counter(n);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;margin-bottom:14px}
-.steps p{color:var(--mute);margin-top:8px;font-size:16px}
+.seq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px;padding:0;list-style:none;counter-reset:n}
+@media(max-width:760px){.seq{grid-template-columns:minmax(0,1fr)}}
+.seq li{counter-increment:n;border-radius:20px;padding:22px;min-height:230px;display:flex;flex-direction:column;gap:8px}
+.seq li::before{content:counter(n);font-weight:800;font-size:15px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgb(0 0 0/.18)}
+.seq b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:auto}
+.seq p{font-size:16px;opacity:.95}
+.seq .a{background:var(--blue);color:#fff}.seq .b{background:var(--amber);color:#0a0a0a}.seq .c{background:var(--red);color:#fff}
 </style>
 <section id="how"><div class="wrap">
-  <h2>How it works</h2>
-  <ol class="steps">
-    <li><h3>Press Start</h3><p>Open FocusCam, allow the camera, and look at your screen for two seconds so it learns how you normally sit.</p></li>
-    <li><h3>Study with soft music</h3><p>A calm tune loops quietly for as long as your eyes stay on your work. A quick glance away is fine.</p></li>
-    <li><h3>Drift, and it tells you</h3><p>After a few seconds off task you get a warning beep. Three seconds later the siren starts, and it stops the moment you look back.</p></li>
+  <h2>Three seconds of mercy, then the siren.</h2>
+  <p class="lead">Press Start, look at your screen for two seconds so it learns how you sit, and get to work. This is what happens next.</p>
+  <ol class="seq">
+    <li class="a"><b>Focused</b><p>A calm tune loops for as long as your eyes stay on your work. A quick glance away is fine.</p></li>
+    <li class="b"><b>Eyes back!</b><p>A few seconds off task and you get a warning beep. You choose how many seconds, from 2 to 15.</p></li>
+    <li class="c"><b>Back to work!</b><p>Three seconds later the siren starts. It stops the moment you look at the screen again.</p></li>
   </ol>
 </div></section>
 
 <style>
-.catch{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:30px}
-.catch div{border-left:4px solid var(--red);background:var(--card);border-radius:0 8px 8px 0;padding:16px 18px}
-.catch p{color:var(--mute);font-size:15px;margin-top:6px}
-.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 28px;margin-top:34px;padding:0;list-style:none}
-.more li{padding-left:22px;position:relative;color:var(--mute);font-size:16px}
-.more li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--teal)}
-.more b{color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding:0;list-style:none}
+.tags li{border:1.5px solid var(--ink);border-radius:99px;padding:9px 18px;font-weight:600;font-size:17px}
+.tags li small{color:var(--mute);font-weight:500;font-size:15px;margin-left:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px)}
+.sum p{color:var(--mute);font-size:15px}
+.sum .big{font-size:clamp(44px,6vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ink);margin:6px 0 18px}
+.sum dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.sum dl div{background:var(--sunk);border-radius:14px;padding:12px 14px}
+.sum dt{font-size:13px;color:var(--mute)}.sum dd{margin:0;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.sum .smp{margin-top:14px;font-size:13px}
 </style>
 <section style="padding-top:0"><div class="wrap">
-  <h2>What sets off the siren</h2>
-  <div class="catch">
-    <div><h3>Looking away</h3><p>Your head or eyes turn off the screen for too long.</p></div>
-    <div><h3>Your phone</h3><p>A phone shows up in front of the camera.</p></div>
-    <div><h3>Closed eyes</h3><p>Your eyes stay shut, because you're dozing off.</p></div>
-    <div><h3>Leaving your seat</h3><p>Your face is no longer in view.</p></div>
-    <div><h3>Looking down</h3><p>Head down at your lap. Book mode allows it if you read from paper.</p></div>
-  </div>
-  <ul class="more">
-    <li><b>You set the rules.</b> Choose how many seconds of grace you get, how strict it is, and how loud the alarm is.</li>
-    <li><b>A session summary.</b> Time studied, focus percentage, how often you drifted and your longest streak.</li>
-    <li><b>Light and dark themes.</b> It follows your system or you pick one.</li>
-    <li><b>Siren or beeps.</b> Pick the alarm that actually gets your attention.</li>
+  <h2>What sets it off</h2>
+  <ul class="tags">
+    <li>Looking away<small>head or eyes off the screen</small></li>
+    <li>Your phone<small>in view of the camera</small></li>
+    <li>Closed eyes<small>dozing off</small></li>
+    <li>Leaving your seat<small>face not visible</small></li>
+    <li>Looking down<small>unless book mode is on</small></li>
   </ul>
 </div></section>
 
+<section style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Then it tells you how you did.</h2>
+    <p class="lead">When you press Stop you get the numbers for the session: how long you studied, how much of it you were actually focused, how often you drifted and your longest unbroken streak.</p>
+  </div>
+  <div class="sum">
+    <p>Session done</p>
+    <div class="big">52:10</div>
+    <dl><div><dt>focused</dt><dd>81%</dd></div><div><dt>times drifted</dt><dd>9</dd></div><div><dt>longest streak</dt><dd>14:32</dd></div></dl>
+    <p class="smp">Sample numbers.</p>
+  </div>
+</div></section>
+
 <style>
-.priv{background:light-dark(#1d4ed8,#111c38);color:#ffffff}
-.priv .lead{color:light-dark(#dbe6ff,#9fb0d3)}
-.priv ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:30px 0 0;padding:0;list-style:none}
-.priv li{background:rgb(255 255 255/.1);border-radius:14px;padding:18px 20px}
-.priv li p{color:light-dark(#dbe6ff,#9fb0d3);font-size:15px;margin-top:6px}
+.priv{border-block:1px solid var(--line);background:var(--card)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 34px;margin-top:36px}
+.pg p{color:var(--mute);font-size:16px;margin-top:6px}
 </style>
 <section class="priv" id="privacy"><div class="wrap">
-  <h2>Your camera feed stays on your laptop</h2>
-  <p class="lead">A tool that watches your face has to earn trust. FocusCam is built so there is nothing to take on faith.</p>
-  <ul>
-    <li><h3>Analysed on your device</h3><p>The face and phone detection models run inside your browser. Frames are looked at and thrown away.</p></li>
-    <li><h3>Nothing recorded or uploaded</h3><p>There is no server and no account. The only downloads are the app and its detection models.</p></li>
-    <li><h3>Open source</h3><p>The whole app is one readable file. Check exactly what it does, or change it.</p></li>
-  </ul>
+  <h2>Your face stays on your laptop.</h2>
+  <p class="lead">A tool that watches you has to earn trust, so FocusCam is built to have nothing to hide.</p>
+  <div class="pg">
+    <div><h3>Analysed on your device.</h3><p>The face and phone detection run inside the app. Each frame is looked at and thrown away.</p></div>
+    <div><h3>Nothing recorded or uploaded.</h3><p>There is no server. No video, image or statistic is sent anywhere.</p></div>
+    <div><h3>No account.</h3><p>Open it and it works. Your settings are saved only in your own browser.</p></div>
+    <div><h3>Open source.</h3><p>The whole app is one readable file. Check exactly what it does, or change it.</p></div>
+    <div><h3>What does go online.</h3><p>The first time, it downloads the app and its two detection models. That is all.</p></div>
+  </div>
 </div></section>
 
 <style>
-.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
-@media(max-width:760px){.get{grid-template-columns:minmax(0,1fr)}}
-.get>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.get p{color:var(--mute);font-size:16px}
-.get .btn{margin-top:auto}
+table{width:100%;border-collapse:collapse;margin-top:34px;min-width:640px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:16px;vertical-align:top}
+thead th{font-size:15px;color:var(--mute);font-weight:600}
+thead th:last-child,tbody td:last-child{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--blue) 12%,transparent)}
+tbody th{font-weight:600;width:34%}
+tbody td{color:var(--mute)}
 </style>
-<section id="get"><div class="wrap">
-  <h2>Two ways to use it</h2>
-  <div class="get">
-    <div><h3>In your browser</h3><p>Nothing to install. Open it in Chrome, allow the camera and start. Keep the window visible while you study, because browsers pause pages that are hidden.</p><a class="btn p" href="app.html">Open FocusCam</a></div>
-    <div><h3>Desktop app</h3><p>Keeps watching while you work in other windows. Available for Mac and Windows.</p><p id="other" style="font-size:14px"><a href="https://github.com/keshav1441/focuscam/releases/latest/download/FocusCam-mac.dmg">Mac (.dmg)</a> · <a href="https://github.com/keshav1441/focuscam/releases/latest/download/FocusCam-win.exe">Windows (.exe)</a> · <a href="https://github.com/keshav1441/focuscam/releases">All versions</a></p><a class="btn s dl" href="https://github.com/keshav1441/focuscam/releases/latest">Download the desktop app</a></div>
-  </div>
+<section id="compare"><div class="wrap">
+  <h2>A timer can't see you.</h2>
+  <p class="lead">Timers and site blockers are useful, and they work with the camera off. What they can't do is tell whether you are actually working.</p>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>Focus timers</th><th>Website blockers</th><th>FocusCam</th></tr></thead>
+    <tbody>
+      <tr><th>Knows if you are looking at your work</th><td>No</td><td>No</td><td>Yes</td></tr>
+      <tr><th>Notices your phone</th><td>No</td><td>No, it only blocks sites on the computer</td><td>Yes, when it is in camera view</td></tr>
+      <tr><th>Reacts while you drift</th><td>Only when the timer ends</td><td>Only if you open a blocked site</td><td>Within seconds</td></tr>
+      <tr><th>Works when you study from a book</th><td>Yes</td><td>Yes</td><td>Yes, with book mode</td></tr>
+      <tr><th>Works with the camera off</th><td>Yes</td><td>Yes</td><td>No, the camera is how it works</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<style>
+.story .wrap{max-width:760px}
+.story p{font-size:20px;margin-top:18px}
+.story .who{color:var(--mute);font-size:16px}
+.get{text-align:center;border-top:1px solid var(--line)}
+.get h2{font-size:clamp(40px,7vw,88px)}
+.get .cta{justify-content:center;margin-top:28px}
+.get .fine a{color:var(--mute)}
+</style>
+<section class="story" style="padding-top:0"><div class="wrap">
+  <h2>Why I built it</h2>
+  <p>Every time I sat down to study, my focus was gone within minutes. I'd look away, pick up my phone, and realise half an hour later that I hadn't read a page.</p>
+  <p>Timers didn't help, because a timer doesn't know whether I'm actually working. I wanted something that would notice the moment I drifted and make it impossible to ignore.</p>
+  <p>So I built FocusCam. It runs on my own laptop, so I'm not sending video of my face to anyone.</p>
+  <p class="who">Keshav, the developer</p>
+</div></section>
+
+<section class="get" id="get"><div class="wrap">
+  <h2>Go study.</h2>
+  <div class="cta"><a class="btn p dl" href="https://github.com/keshav1441/focuscam/releases/latest" hidden>Download</a><a class="btn s" href="app.html">Try it in your browser</a><a class="btn s" href="https://github.com/keshav1441/focuscam">View on GitHub</a></div>
+  <p class="fine">Desktop app for <a href="https://github.com/keshav1441/focuscam/releases/latest/download/FocusCam-mac.dmg">Mac (.dmg)</a> and <a href="https://github.com/keshav1441/focuscam/releases/latest/download/FocusCam-win.exe">Windows (.exe)</a>. The desktop app keeps watching while you work in other windows.</p>
 </div></section>
 
 <style>
 .fix{background:var(--card);border-block:1px solid var(--line)}
-.fixg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.fixg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
 @media(max-width:760px){.fixg{grid-template-columns:minmax(0,1fr)}}
-.fixg>div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.fixg>div{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
 .fixg ol{margin:12px 0 0;padding-left:22px;color:var(--mute);font-size:16px}
 .fixg li{margin-top:8px}.fixg li b{color:var(--ink);font-weight:600}
-.cmd{display:flex;gap:8px;align-items:center;margin-top:8px;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px}
+.cmd{display:flex;gap:8px;align-items:center;margin-top:8px;background:var(--sunk);border-radius:10px;padding:6px 6px 6px 12px}
 .cmd code{flex:1;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap;color:var(--ink)}
-.cmd button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;min-height:36px;padding:0 12px;cursor:pointer;flex:none}
+.cmd button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer;flex:none}
 .fix .why{color:var(--mute);font-size:15px;margin-top:22px;max-width:70ch}
 </style>
 <section class="fix" id="help"><div class="wrap">
   <h2>Installing and troubleshooting</h2>
-  <p class="lead">FocusCam is a free project and is not signed with a paid developer certificate, so your computer asks you to confirm before it opens the desktop app. Here is how to get past that, and how to fix the common problems.</p>
+  <p class="lead">FocusCam is a free project and is not signed with a paid developer certificate, so your computer asks you to confirm before it opens the desktop app.</p>
   <div class="fixg">
     <div><h3>Install on a Mac</h3>
       <ol>
@@ -242,52 +333,79 @@ h1{font-size:clamp(38px,5.6vw,62px);font-weight:800}
       </ol>
     </div>
   </div>
-  <p class="why">Still stuck? <a href="https://github.com/keshav1441/focuscam/issues">Open an issue on GitHub</a> and say which computer you use and what you see. The browser version needs no install and is the quickest way to try FocusCam.</p>
+  <p class="why">Still stuck? <a href="https://github.com/keshav1441/focuscam/issues">Open an issue on GitHub</a> and say which computer you use and what you see.</p>
 </div></section>
 
 <style>
 .faq{max-width:760px}
-details{border-bottom:1px solid var(--line);padding:6px 0}
-summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;list-style-position:outside}
-details p{color:var(--mute);padding:0 0 16px;font-size:16px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:19px;padding:16px 0}
+details p{color:var(--mute);padding:0 0 18px;font-size:16px}
 footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);font-size:15px}
 footer .wrap{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:space-between}
 </style>
 <section><div class="wrap faq">
-  <h2 style="margin-bottom:16px">Questions</h2>
+  <h2 style="margin-bottom:18px">Questions</h2>
   <details><summary>Is it really free?</summary><p>Yes. There is no paid plan, no account and no ads. The code is open source under the MIT license.</p></details>
   <details><summary>Does it work if I study from a book?</summary><p>Yes. Turn on book mode in the settings and looking down at your desk no longer counts as drifting.</p></details>
   <details><summary>Will it go off every time I blink or glance away?</summary><p>No. Short glances are ignored. You choose the grace period, from 2 to 15 seconds, and a warning beep always comes before the siren.</p></details>
   <details><summary>Which browsers work?</summary><p>It is built and tested on Chrome on a laptop. Other modern browsers may work but are not tested yet.</p></details>
-  <details><summary>My computer warns me when I open the desktop app. Is that normal?</summary><p>Yes. FocusCam is not signed with a paid developer certificate, so Mac and Windows ask you to confirm. The <a href="#help">installing and troubleshooting</a> section has the exact steps.</p></details>
   <details><summary>It got something wrong. What should I do?</summary><p>Detection depends on lighting, glasses and camera angle. Try the Recalibrate button and the strictness setting first. If it still misfires, please open an issue on GitHub and describe your setup.</p></details>
 </div></section>
 
-<footer><div class="wrap"><span>FocusCam. Free and open source, MIT license.</span><span><a href="app.html">Open the app</a> · <a href="https://github.com/keshav1441/focuscam">GitHub</a></span></div></footer>
+<footer><div class="wrap"><span>FocusCam. Free and open source, MIT license.</span><span><a href="app.html">Open the app</a> &nbsp; <a href="https://github.com/keshav1441/focuscam">GitHub</a></span></div></footer>
 
 <script>
 {
 try{const t=localStorage.getItem('focuscam-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
-/* show the right download for this device: Mac, Windows, or the browser version for everything else */
+const $=id=>document.getElementById(id);
+
+/* the right download for this device: Mac, Windows, or the browser version for everything else */
 const plat=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'').toLowerCase(),touch=navigator.maxTouchPoints>1;
 const os=plat.includes('win')?'win':(plat.includes('mac')&&!touch)?'mac':'';
 const REL='https://github.com/keshav1441/focuscam/releases/latest/download/';
 if(os){for(const a of document.querySelectorAll('.dl')){a.href=REL+(os==='mac'?'FocusCam-mac.dmg':'FocusCam-win.exe');a.textContent='Download for '+(os==='mac'?'Mac':'Windows');a.hidden=false}
-  const t=document.getElementById('tryb');t.className='btn s'}
-const cp=document.getElementById('cp');
-cp.addEventListener('click',()=>{navigator.clipboard.writeText(document.getElementById('xa').textContent).then(()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy',1500)}).catch(()=>{cp.textContent='Select and copy'})});
-const d=document.getElementById('demo'),w=d.querySelector('.w'),s=d.querySelector('.s'),bar=d.querySelector('.bar i'),dc=document.getElementById('dc');
-const frames=[
-  ['focus','Focused','Keep going. Current streak 12:40.',0,2600],
-  ['drift','Drifting…','Head turned away. Beep in 2 s.',45,1500],
-  ['drift','Eyes back!','Head turned away. Siren in 3 s.',80,1500],
-  ['alarm','Back to work!','Look at the screen to stop the siren.',100,2200]
-];
-let i=0,n=3;
-const step=()=>{const f=frames[i];d.dataset.s=f[0];w.textContent=f[1];s.textContent=f[2];bar.style.width=f[3]+'%';
-  if(i===3){n=n>=9?3:n+1;dc.textContent=n}
-  i=(i+1)%frames.length;setTimeout(step,f[4])};
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(step,2600);
+  $('tryb').className='btn s'}
+
+const cp=$('cp');
+cp.addEventListener('click',()=>{navigator.clipboard.writeText($('xa').textContent).then(()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy',1500)}).catch(()=>{cp.textContent='Select and copy'})});
+
+/* ---------- playable demo: a small model of the real app ---------- */
+const demo=$('demo'),GRACE=2000,SIREN=3500;
+let what='here',since=0,total=0,focused=0,count=0,last=performance.now(),counted=false;
+let ac=null,nodes=null;
+const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function sirenOn(){
+  if(nodes||!$('snd').checked)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    const o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();
+    o.type='sawtooth';o.frequency.value=900;l.type='triangle';l.frequency.value=1.3;lg.gain.value=380;g.gain.value=.12;
+    l.connect(lg);lg.connect(o.frequency);o.connect(g);g.connect(ac.destination);o.start();l.start();nodes=[o,l]}catch(e){}
+}
+function sirenOff(){if(nodes){for(const n of nodes){try{n.stop()}catch(e){}}nodes=null}}
+function set(w){what=w;since=performance.now();counted=false;demo.dataset.w=w;if(w==='here')sirenOff();draw()}
+function draw(){
+  const now=performance.now(),dt=now-last;last=now;total+=dt;
+  const away=what==='here'?0:now-since;
+  if(!away)focused+=dt;
+  const why=what==='phone'?'Phone spotted':'Head turned away';
+  let s='focus';
+  if(away>=SIREN)s='alarm';else if(away>=GRACE)s='warn';else if(away>300)s='drift';
+  if(s==='warn'&&!counted){counted=true;count++}
+  if(s==='alarm')sirenOn();
+  demo.dataset.s=s;
+  $('dw').textContent=s==='focus'?'Focused':s==='drift'?'Drifting…':s==='warn'?'Eyes back!':'Back to work!';
+  $('ds').textContent=s==='focus'?'Keep going. Soft music is playing.':s==='drift'?why+'. Beep in '+Math.max(1,Math.ceil((GRACE-away)/1000))+' s.':s==='warn'?why+'. Siren in '+Math.max(1,Math.ceil((SIREN-away)/1000))+' s.':why+'. Look back to stop the siren.';
+  $('dtag').textContent=what==='here'?'Face found':why;
+  $('dbar').style.width=Math.min(100,away/SIREN*100)+'%';
+  $('dp').textContent=total>500?Math.round(focused/total*100)+'%':'100%';
+  $('dc').textContent=count;$('dt').textContent=fmt(total);
+}
+$('bAway').addEventListener('click',()=>set('away'));
+$('bPhone').addEventListener('click',()=>set('phone'));
+$('bBack').addEventListener('click',()=>set('here'));
+$('snd').addEventListener('change',e=>{if(!e.target.checked)sirenOff()});
+setInterval(draw,120);
 }
 </script>
 </body>
